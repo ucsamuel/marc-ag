@@ -1,0 +1,687 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230D1B3E'/><path d='M32 7L52 15L52 34C52 46 43 54 32 58C21 54 12 46 12 34L12 15Z' fill='%23C9A84C'/><path d='M32 12L48 19L48 34C48 44 41 51 32 55C23 51 16 44 16 34L16 19Z' fill='%230D1B3E'/><text x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='22' fill='%23C9A84C'>M</text></svg>"/>
+
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About MARC</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #F0D080;
+      --gold-pale: #FDF5E0;
+      --navy: #0D1B3E;
+      --navy-mid: #1A2F5A;
+      --navy-light: #243A6B;
+      --cream: #FAF6EF;
+      --white: #fff;
+      --text-dark: #0D1B3E;
+      --text-muted: #5A6A85;
+      --text-light: #8C9AB2;
+      --border: rgba(201, 168, 76, 0.2);
+    }
+
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text-dark); min-height: 100vh; }
+
+    /* ---- NAVBAR ---- */
+.navbar {
+  background: #ffffff;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #0D1B3E;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: goldenrod;
+  font-weight: 700;
+}
+
+/* Desktop nav links */
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 1.75rem;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: #0D1B3E;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+  color: #C9A84C;
+}
+
+/* Burger icon */
+.burger {
+  display: none;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.burger .line1,
+.burger .line2,
+.burger .line3 {
+  width: 22px;
+  height: 2px;
+  background: #0D1B3E;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* Mobile menu */
+.nav-links.mobile-open {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 64px;
+  left: 0;
+  right: 0;
+  background: #0D1B3E;
+  padding: 1rem 2rem 1.5rem;
+  border-top: 1px solid rgba(201,168,76,0.2);
+  z-index: 99;
+  gap: 0;
+  animation: slideDown 0.25s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.nav-links.mobile-open li {
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.nav-links.mobile-open li a {
+  display: block;
+  padding: 0.7rem 0;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.7);
+}
+
+.nav-links.mobile-open li:last-child {
+  border-bottom: none;
+}
+
+/* Burger animation when open */
+.burger.open .line1 {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.burger.open .line2 {
+  opacity: 0;
+}
+.burger.open .line3 {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .burger { display: flex; }
+}
+    /* ---- HERO ---- */
+    .hero { background: var(--navy); padding: 4.5rem 2rem 3.5rem; text-align: center; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: -60px; left: 50%; transform: translateX(-50%); width: 600px; height: 350px; background: radial-gradient(ellipse, rgba(201,168,76,0.1) 0%, transparent 70%); pointer-events: none; }
+    .hero-eyebrow { font-size: 0.72rem; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 900; color: var(--white); line-height: 1.15; margin-bottom: 1rem; }
+    .hero h1 em { color: var(--gold); font-style: normal; }
+    .gold-rule { width: 60px; height: 2px; background: var(--gold); margin: 0 auto 1.5rem; }
+    .hero p { color: rgba(255,255,255,0.6); font-size: 1rem; max-width: 560px; margin: 0 auto; line-height: 1.7; }
+
+    /* ---- SHARED SECTION LABELS ---- */
+    .s-eyebrow { font-size: 0.68rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
+    .s-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1.5rem; }
+
+    /* ---- STORY ---- */
+    .story-section { padding: 3.5rem 2rem; max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+    .story-text p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.85; margin-bottom: 0.85rem; }
+    .story-text p:last-child { margin-bottom: 0; }
+    .story-img { background: var(--navy-mid); border-radius: 16px; height: 300px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--border); position: relative; overflow: hidden; }
+    /* swap: replace .story-img content with <img src="church.jpg" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:14px;"> */
+    .story-img-label { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.25); }
+
+    /* ---- VISION & MISSION ---- */
+    .vm-section { background: var(--navy); padding: 3.5rem 2rem; }
+    .vm-inner { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .vm-card { border: 1px solid var(--border); border-radius: 16px; padding: 2rem 1.75rem; }
+    .vm-icon { font-size: 1.75rem; margin-bottom: 0.85rem; }
+    .vm-card h3 { font-size: 0.68rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }
+    .vm-card p { font-size: 0.88rem; color: rgba(255,255,255,0.6); line-height: 1.8; }
+
+    /* ---- VALUES ---- */
+    .values-section { padding: 3.5rem 2rem; max-width: 900px; margin: 0 auto; }
+    .values-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+    .value-card { background: var(--white); border-radius: 14px; padding: 1.25rem 0.85rem; text-align: center; border: 1px solid var(--border); }
+    .value-icon { font-size: 1.4rem; margin-bottom: 0.5rem; }
+    .value-card h4 { font-size: 0.82rem; font-weight: 600; color: var(--text-dark); margin-bottom: 0.3rem; }
+    .value-card p { font-size: 0.72rem; color: var(--text-light); line-height: 1.5; }
+
+    /* ---- BELIEFS ---- */
+    .beliefs-section { padding: 3.5rem 2rem; max-width: 900px; margin: 0 auto; }
+    .beliefs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .belief-card { background: var(--white); border-radius: 12px; padding: 1.25rem; border-left: 3px solid var(--gold); }
+    .belief-card h4 { font-size: 0.85rem; font-weight: 600; color: var(--text-dark); margin-bottom: 0.35rem; }
+    .belief-card p { font-size: 0.76rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* ---- STATS ---- */
+    .stats-strip { background: var(--navy); padding: 2.5rem 2rem; display: flex; justify-content: center; gap: 0; }
+    .stat-item { text-align: center; padding: 0 3rem; border-right: 1px solid rgba(255,255,255,0.07); }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; color: var(--gold); line-height: 1; }
+    .stat-label { font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-top: 0.35rem; }
+
+    /* ---- LEADERSHIP SECTION ---- */
+    .leadership-section { padding: 3.5rem 2rem; max-width: 900px; margin: 0 auto; }
+
+    /* Senior portrait cards — large */
+    .senior-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem; margin-bottom: 3rem; }
+    .portrait-card-lg { border-radius: 20px; overflow: hidden; background: var(--navy); border: 2px solid var(--border); }
+    .portrait-photo-lg { height: 340px; background: linear-gradient(160deg, var(--navy-mid), var(--navy)); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .portrait-photo-lg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .gold-bar { position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold)); }
+    .portrait-initials-lg { font-family: 'Playfair Display', serif; font-size: 4.5rem; font-weight: 700; color: rgba(201,168,76,0.25); }
+    .portrait-body { padding: 1.5rem 1.5rem 1.75rem; background: rgba(7,15,35,0.97); }
+    .portrait-tag { display: inline-block; font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(201,168,76,0.3); padding: 0.2rem 0.65rem; border-radius: 4px; margin-bottom: 0.5rem; }
+    .portrait-name { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--white); margin-bottom: 0.15rem; }
+    .portrait-role { font-size: 0.73rem; color: rgba(255,255,255,0.4); margin-bottom: 1.1rem; letter-spacing: 0.5px; }
+    .honours-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
+    .honour-badge { font-size: 0.62rem; font-weight: 600; padding: 0.22rem 0.65rem; border-radius: 4px; background: rgba(201,168,76,0.1); color: var(--gold); border: 1px solid rgba(201,168,76,0.22); letter-spacing: 0.3px; }
+    .portrait-bio { font-size: 0.82rem; color: rgba(255,255,255,0.6); line-height: 1.85; margin-bottom: 1.25rem; }
+    .portrait-bio p { margin-bottom: 0.75rem; }
+    .portrait-bio p:last-child { margin-bottom: 0; }
+    .portrait-quote { border-left: 2px solid var(--gold); padding-left: 1rem; margin-top: 1.25rem; }
+    .portrait-quote p { font-style: italic; font-size: 0.82rem; color: rgba(255,255,255,0.45); line-height: 1.7; }
+
+    /* Deacon portrait cards — smaller */
+    .deacons-divider { font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 1.25rem; padding-top: 0.5rem; border-top: 1px solid var(--border); }
+    .deacons-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; }
+    .portrait-card-sm { border-radius: 16px; overflow: hidden; background: var(--navy); border: 1px solid var(--border); }
+    .portrait-photo-sm { height: 190px; background: linear-gradient(160deg, var(--navy-mid), var(--navy)); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .portrait-photo-sm img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .portrait-initials-sm { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; color: rgba(201,168,76,0.3); }
+    .portrait-info-sm { padding: 1rem 1rem 1.1rem; background: rgba(7,15,35,0.97); }
+    .portrait-name-sm { font-size: 0.88rem; font-weight: 600; color: var(--white); margin-bottom: 0.2rem; }
+    .portrait-role-sm { font-size: 0.62rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+    .portrait-note-sm { font-size: 0.72rem; color: rgba(255,255,255,0.38); line-height: 1.5; }
+
+    /* ---- AFFILIATION ---- */
+    .affil-strip { background: var(--white); padding: 1.75rem 2rem; text-align: center; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .affil-strip p { font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase; color: var(--text-light); margin-bottom: 0.6rem; }
+    .affil-badge { display: inline-block; background: var(--navy); color: var(--gold); font-size: 0.85rem; font-weight: 700; padding: 0.55rem 1.75rem; border-radius: 8px; letter-spacing: 2px; }
+
+   
+    .btn-gold { display: inline-block; padding: 0.75rem 2.25rem; background: var(--gold); color: var(--navy); font-weight: 700; font-size: 0.88rem; border-radius: 8px; text-decoration: none; letter-spacing: 1px; text-transform: uppercase; transition: background 0.2s; }
+    .btn-gold:hover { background: var(--gold-light); }
+    .footer-bar { background: #070F23; text-align: center; padding: 1rem; font-size: 0.72rem; color: rgba(255,255,255,0.3); letter-spacing: 1px; }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 768px) {
+      .story-section { grid-template-columns: 1fr; gap: 2rem; }
+      .vm-inner { grid-template-columns: 1fr; }
+      .values-grid { grid-template-columns: repeat(3, 1fr); }
+      .beliefs-grid { grid-template-columns: 1fr 1fr; }
+      .senior-row { grid-template-columns: 1fr; }
+      .deacons-row { grid-template-columns: repeat(2, 1fr); }
+      .stats-strip { flex-wrap: wrap; gap: 1.5rem; }
+      .stat-item { border-right: none; padding: 0 1.5rem; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .values-grid { grid-template-columns: repeat(2, 1fr); }
+      .beliefs-grid { grid-template-columns: 1fr; }
+      .deacons-row { grid-template-columns: repeat(2, 1fr); }
+      .leadership-section, .values-section, .beliefs-section { padding: 2rem 1rem; }
+    }
+
+    /* Animations */
+    .portrait-card-lg, .portrait-card-sm { animation: fadeUp 0.4s ease both; }
+    .portrait-card-lg:nth-child(1) { animation-delay: 0.05s; }
+    .portrait-card-lg:nth-child(2) { animation-delay: 0.15s; }
+    .portrait-card-sm:nth-child(1) { animation-delay: 0.1s; }
+    .portrait-card-sm:nth-child(2) { animation-delay: 0.18s; }
+    .portrait-card-sm:nth-child(3) { animation-delay: 0.26s; }
+    .portrait-card-sm:nth-child(4) { animation-delay: 0.34s; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+.main-footer {
+    background-color: #1d2038;
+    color: #ffffff;
+    padding: 60px 20px 20px;
+    font-family: sans-serif;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 columns on PC */
+    gap: 40px;
+}
+
+.footer-col h4 {
+    color: #fff;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+/* Underline effect for headers */
+.footer-col h4::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 2px;
+    background: #fff;
+    margin-top: 8px;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 12px;
+}
+
+.footer-col ul li a {
+    color: #8989EE; /* Subtle grey-white */
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: #ffffff;
+}
+
+.mission-text {
+    line-height: 1.6;
+    color: #cbd5e0;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.9rem;
+    color: #a0aec0;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .footer-container {
+        grid-template-columns: 1fr; /* Stacks to 1 column on phone */
+        text-align: center;
+    }
+
+    .footer-col h4::after {
+        margin: 8px auto; /* Centers the underline on mobile */
+    }
+}
+.footer-col p {margin-top: 15px;}
+
+.social-links{ margin-top: 30px;}
+.social-links a{text-decoration: none; color: rgb(137, 137, 238);}
+.social-links a:hover{color: white; transition: 0.5s;}
+.social-links p{margin-top: 20px;}
+
+  </style>
+</head>
+<body>
+
+   <!-- Navigation -->
+    <nav class="navbar">
+       <div class="logo">
+  <a href="index.html" style="text-decoration:none;">
+    <svg height="44" viewBox="0 0 230 44" xmlns="http://www.w3.org/2000/svg">
+      <path d="M22 4L36 10L36 24C36 32 30 38 22 42C14 38 8 32 8 24L8 10Z" fill="#C9A84C"/>
+      <path d="M22 8L33 13L33 24C33 30 28 35 22 39C16 35 11 30 11 24L11 13Z" fill="#0D1B3E"/>
+      <text x="22" y="29" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="14" fill="#C9A84C">M</text>
+      <text x="48" y="26" font-family="Georgia,serif" font-weight="700" font-size="22" fill="#C9A84C" letter-spacing="1">MARC Chapel</text>
+      <rect x="48" y="30" width="160" height="1" fill="rgba(201,168,76,0.25)"/>
+      <text x="48" y="40" font-family="Arial,sans-serif" font-size="8" fill="#0D1B3E" letter-spacing="3">ASSEMBLIES OF GOD · GHANA</text>
+    </svg>
+  </a>
+</div>
+        </div>
+        
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+           <li><a href="program.html">Programs</a></li>
+            <li><a href="ministry.html">Ministries</a></li>
+           <li><a href="sermon.html">Sermons</a></li>
+            <li><a href="give.html">Give</a></li>
+           <li><a href="visit.html">Visit</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="burger" id="burger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-eyebrow">Who we are</p>
+    <h1>More Than a Church — <em>A Family</em></h1>
+    <div class="gold-rule"></div>
+    <p>MARC.AG is a Spirit-filled, Bible-believing community of faith, worship, and purpose — rooted in the Assemblies of God and planted in the heart of Accra.</p>
+  </section>
+
+  <!-- OUR STORY -->
+  <section class="story-section">
+    <div class="story-text">
+      <p class="s-eyebrow">Our story</p>
+      <h2 class="s-title">How It All Began</h2>
+      <p>MARC.AG was born out of a deep conviction — that God was calling a people together in Accra who would not just attend church, but become the church. What began as a small gathering of faithful believers has grown into a vibrant, multigenerational community.</p>
+      <p>Through years of prayer, sacrifice, and unwavering faith, MARC.AG has become a spiritual home for hundreds of families — a place where lives are transformed, destinies are discovered, and the Kingdom of God advances.</p>
+      <p>Today, MARC.AG stands as a testament to what God can do when His people say yes — a church marked by the fire of the Spirit, the depth of the Word, and the warmth of genuine community.</p>
+    </div>
+    <div class="story-img">
+      <!-- swap: <img src="church-building.jpg" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:14px;"> -->
+      <span class="story-img-label">Add church photo here</span>
+    </div>
+  </section>
+
+  <!-- VISION & MISSION -->
+  <section class="vm-section">
+    <div class="vm-inner">
+      <div class="vm-card">
+        <div class="vm-icon"></div>
+        <h3>Our Vision</h3>
+        <p>To be a leading house of prayer and power in Ghana — a church that transforms communities, raises leaders, and advances the Kingdom of God to the ends of the earth.</p>
+      </div>
+      <div class="vm-card">
+        <div class="vm-icon"></div>
+        <h3>Our Mission</h3>
+        <p>To win souls, make disciples, and deploy believers into their God-given purpose through Spirit-filled worship, uncompromising teaching of the Word, and intentional community.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORE VALUES -->
+  <section class="values-section">
+    <p class="s-eyebrow">What drives us</p>
+    <h2 class="s-title">Our Core Values</h2>
+    <div class="values-grid">
+      <div class="value-card"><div class="value-icon"></div><h4>Prayer</h4><p>We are a house of prayer above all else.</p></div>
+      <div class="value-card"><div class="value-icon"></div><h4>The Word</h4><p>Scripture is our final authority in all things.</p></div>
+      <div class="value-card"><div class="value-icon"></div><h4>The Spirit</h4><p>We welcome the move of the Holy Spirit fully.</p></div>
+      <div class="value-card"><div class="value-icon"></div><h4>Community</h4><p>We do life together — no one walks alone.</p></div>
+      <div class="value-card"><div class="value-icon"></div><h4>Mission</h4><p>Every believer is called to reach the lost.</p></div>
+    </div>
+  </section>
+
+  <!-- WHAT WE BELIEVE -->
+  <section class="beliefs-section">
+    <p class="s-eyebrow">Doctrine</p>
+    <h2 class="s-title">What We Believe</h2>
+    <div class="beliefs-grid">
+      <div class="belief-card"><h4>The Bible</h4><p>The inspired, infallible Word of God — our supreme authority for faith and life.</p></div>
+      <div class="belief-card"><h4>Salvation</h4><p>Salvation is by grace through faith in Jesus Christ alone — not by works.</p></div>
+      <div class="belief-card"><h4>The Holy Spirit</h4><p>We believe in the baptism of the Holy Spirit with evidence of speaking in tongues.</p></div>
+      <div class="belief-card"><h4>Divine Healing</h4><p>God heals the sick today — physical healing is provided in the atonement of Christ.</p></div>
+      <div class="belief-card"><h4>The Second Coming</h4><p>We believe in the imminent, personal return of Jesus Christ for His church.</p></div>
+      <div class="belief-card"><h4>The Trinity</h4><p>One God eternally existing in three persons — Father, Son, and Holy Spirit.</p></div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-strip">
+    <div class="stat-item"><div class="stat-num">15+</div><div class="stat-label">Years of Ministry</div></div>
+    <div class="stat-item"><div class="stat-num">4</div><div class="stat-label">Ministries</div></div>
+    <div class="stat-item"><div class="stat-num">500+</div><div class="stat-label">Members</div></div>
+    <div class="stat-item"><div class="stat-num">100+</div><div class="stat-label">Souls Won</div></div>
+  </div>
+
+  <!-- LEADERSHIP -->
+  <section class="leadership-section">
+    <p class="s-eyebrow">Meet the team</p>
+    <h2 class="s-title">Our Leadership</h2>
+
+    <!-- SENIOR LEADERSHIP -->
+    <div class="senior-row">
+
+      <!-- PASTOR -->
+      <div class="portrait-card-lg">
+        <div class="portrait-photo-lg">
+          <div class="gold-bar"></div>
+          <!-- swap: <img src="pastor.jpg" alt="Senior Pastor"> -->
+          <div class="portrait-initials-lg">PS</div>
+        </div>
+        <div class="portrait-body">
+          <div class="portrait-tag">Senior Pastor</div>
+          <div class="portrait-name">Pastor Samuel Placeholder</div>
+          <div class="portrait-role">Founder &amp; Senior Pastor, MARC.AG</div>
+          <div class="honours-row">
+            <span class="honour-badge">B.Th — Theology</span>
+            <span class="honour-badge">Ordained Minister</span>
+            <span class="honour-badge">AG Ghana</span>
+            <span class="honour-badge">20+ Yrs Ministry</span>
+          </div>
+          <div class="portrait-bio">
+            <p>Pastor Samuel is a man marked by an extraordinary encounter with God that redirected the entire course of his life. Born and raised in Ghana, he answered the call to ministry at a young age — a call that would take him through years of preparation, training, and sacrifice before MARC.AG was birthed.</p>
+            <p>A graduate of theology and an ordained minister of the Assemblies of God Ghana, he has dedicated over two decades to the work of the Gospel — planting churches, mentoring leaders, and pioneering ministries that have touched thousands of lives across the nation.</p>
+            <p>Under his leadership, MARC.AG has grown from a humble gathering into a thriving, Spirit-filled church community. His preaching is marked by depth, clarity, and a burning passion for souls — and his life is a testimony of what God can do with a man who says yes.</p>
+          </div>
+          <div class="portrait-quote">
+            <p>"The church is not a building we attend — it is a people we become. God is building something here that will outlast all of us."</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PASTOR'S WIFE -->
+      <div class="portrait-card-lg">
+        <div class="portrait-photo-lg">
+          <div class="gold-bar"></div>
+          <!-- swap: <img src="first-lady.jpg" alt="First Lady"> -->
+          <div class="portrait-initials-lg">FL</div>
+        </div>
+        <div class="portrait-body">
+          <div class="portrait-tag">First Lady</div>
+          <div class="portrait-name">Pastor Mrs. Placeholder</div>
+          <div class="portrait-role">Co-Minister &amp; First Lady, MARC.AG</div>
+          <div class="honours-row">
+            <span class="honour-badge">Women's Ministry Lead</span>
+            <span class="honour-badge">Ordained Minister</span>
+            <span class="honour-badge">Counsellor</span>
+          </div>
+          <div class="portrait-bio">
+            <p>Behind every thriving church is a woman of extraordinary grace, and Pastor Mrs. Placeholder is exactly that. A minister in her own right, she carries a deep anointing for women, families, and the next generation — and her influence on MARC.AG is immeasurable.</p>
+            <p>She is the pillar of the Women's Ministry, a gifted counsellor, and a mother figure to countless members of the congregation. Her warm, nurturing spirit has created a culture of belonging at MARC.AG — where every person who walks through the doors feels genuinely seen and loved.</p>
+            <p>A woman of prayer and the Word, she has stood faithfully alongside her husband in every season of the ministry — in the times of growth and in the times of testing — and her steadfastness is one of the greatest testaments to the grace of God on this church.</p>
+          </div>
+          <div class="portrait-quote">
+            <p>"Every woman who finds her identity in Christ becomes unstoppable. That is what we are building here — women who know who they are."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEACONS & DEACONESS -->
+    <p class="deacons-divider">Deacons &amp; Deaconess</p>
+    <div class="deacons-row">
+      <div class="portrait-card-sm">
+        <div class="portrait-photo-sm">
+          <!-- swap: <img src="deacon1.jpg" alt="Deacon"> -->
+          <div class="portrait-initials-sm">D1</div>
+        </div>
+        <div class="portrait-info-sm">
+          <div class="portrait-name-sm">Deacon Placeholder</div>
+          <div class="portrait-role-sm">Deacon</div>
+          <div class="portrait-note-sm">Overseeing church administration and operations.</div>
+        </div>
+      </div>
+      <div class="portrait-card-sm">
+        <div class="portrait-photo-sm">
+          <!-- swap: <img src="deacon2.jpg" alt="Deacon"> -->
+          <div class="portrait-initials-sm">D2</div>
+        </div>
+        <div class="portrait-info-sm">
+          <div class="portrait-name-sm">Deacon Placeholder</div>
+          <div class="portrait-role-sm">Deacon</div>
+          <div class="portrait-note-sm">Leading the welfare and benevolence ministry.</div>
+        </div>
+      </div>
+      <div class="portrait-card-sm">
+        <div class="portrait-photo-sm">
+          <!-- swap: <img src="deacon3.jpg" alt="Deacon"> -->
+          <div class="portrait-initials-sm">D3</div>
+        </div>
+        <div class="portrait-info-sm">
+          <div class="portrait-name-sm">Deacon Placeholder</div>
+          <div class="portrait-role-sm">Deacon</div>
+          <div class="portrait-note-sm">Overseeing ushering and hospitality teams.</div>
+        </div>
+      </div>
+      <div class="portrait-card-sm">
+        <div class="portrait-photo-sm">
+          <!-- swap: <img src="deaconess.jpg" alt="Deaconess"> -->
+          <div class="portrait-initials-sm">DC</div>
+        </div>
+        <div class="portrait-info-sm">
+          <div class="portrait-name-sm">Deaconess Placeholder</div>
+          <div class="portrait-role-sm">Deaconess</div>
+          <div class="portrait-note-sm">Serving the women and children's care ministry.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AFFILIATION -->
+  <div class="affil-strip">
+    <p>Proudly affiliated with</p>
+    <div class="affil-badge">Assemblies of God · Ghana</div>
+  </div>
+
+  <!-- FOOTER CTA -->
+ <footer class="main-footer">
+    <div class="footer-container">
+        <!-- Column 1: Branding -->
+        <div class="footer-col">
+          
+            <p class="mission-text">Winning souls and making disciples for Christ. A legacy of faith since 1914.</p>
+     <hr> 
+            <p> <div class="social-links"></p>
+               <h3><p>OUR SOCIALS</p></h3>
+
+              <h3><p><a href="https://Facebook.com/profile.php?id=61564796714745" >Facebook</a></p>
+              <h3> <p><a href="https://instagram.com/@marc-ag-chapel">Instagram</a></p>
+               <p> <a href="https://tiktok.com/@marc.ag.chapel">Tiktok</a></p>
+               <p><a href="https://youtube.com/@MarcAGChapel">Youtube</a></p></h3>
+            </div>
+        </div>
+
+        <!-- Column 2: Navigation -->
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="program.html">Programs</a></li>
+                <li><a href="give.html">Give / Tithe</a></li>
+                
+                 <li><a href="ministry.html">Ministries</a></li>
+              <li><a href="sermon.html">Sermons</a></li>
+           <li><a href="visit.html">Visit</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="terms.html">Terms & Condition / Privacy Policy</a></li>
+              </ul>
+        </div>
+
+        <!-- Column 3: Contact & Times -->
+        <div class="footer-col">
+            <h4>Visit Us</h4>
+            <p><strong>Sunday:</strong> 8:00 AM & 10:00 AM</p>
+            <p><strong>Midweek:</strong> Wed 7:00 PM</p>
+           
+         <p>
+          <a style="text-decoration: none; color:#8989EE;" href="https://maps.app.goo.gl/XpBc7m8CyQR4v3mGA" target="_blank">
+           Ashaiman Middle-East, behind the Alinco Fuel Station, along the Timber Market Road
+        </a>
+         </p>
+         
+            <p>
+           <a style="text-decoration: none; color: #8989EE;" href="tel:+2338989238000" class="phone-link">
+          +233 923-8000
+           </a>
+           </p>
+           <p> <a style="text-decoration: none; color: #8989EE;"    href="mailto:contact@yourwebsite.com" class="email-link">
+           contact@marcag.com
+          </a>
+        </p>
+        <p>
+          <a style="text-decoration: none; color:#8989EE;" href="https://maps.app.goo.gl/XpBc7m8CyQR4v3mGA" target="_blank">
+    Find us on Google Maps
+</a>
+        </p>
+        
+          </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>&copy; 2026 MARC Assemblies of God Church GHANA. All Rights Reserved.</p>
+    </div>
+</footer>
+
+  <script>
+   /* ------------------------------------------------------------------
+   MOBILE NAV
+   ------------------------------------------------------------------ */
+const burger   = document.getElementById('burger');
+const navLinks = document.getElementById('nav-links');
+
+burger.addEventListener('click', function () {
+  burger.classList.toggle('open');
+  navLinks.classList.toggle('mobile-open');
+});
+
+// Close menu when a link is clicked
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    burger.classList.remove('open');
+    navLinks.classList.remove('mobile-open');
+  });
+});
+
+
+// Auto highlight active nav link
+const currentPage = window.location.pathname.split('/').pop();
+document.querySelectorAll('.nav-links a').forEach(link => {
+  if (link.getAttribute('href') === currentPage) {
+    link.classList.add('active');
+  }
+});
+  </script>
+<script src="about-data.js"></script>
+<script src="cookies.js"></script>
+</body>
+</html>

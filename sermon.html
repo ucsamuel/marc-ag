@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230D1B3E'/><path d='M32 7L52 15L52 34C52 46 43 54 32 58C21 54 12 46 12 34L12 15Z' fill='%23C9A84C'/><path d='M32 12L48 19L48 34C48 44 41 51 32 55C23 51 16 44 16 34L16 19Z' fill='%230D1B3E'/><text x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='22' fill='%23C9A84C'>M</text></svg>"/>
+
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MARC Sermons</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="sermon.css"/>
+</head>
+<body>
+
+  <!-- VIDEO MODAL -->
+  <div class="video-modal" id="videoModal">
+    <div class="modal-inner">
+      <button class="modal-close-btn" id="modalClose">✕</button>
+      <div class="modal-video">
+        <iframe id="modalIframe" src="" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+      </div>
+    </div>
+  </div>
+
+ <!-- Navigation -->
+    <nav class="navbar">
+      <div class="logo">
+  <a href="index.html" style="text-decoration:none;">
+    <svg height="44" viewBox="0 0 230 44" xmlns="http://www.w3.org/2000/svg">
+      <path d="M22 4L36 10L36 24C36 32 30 38 22 42C14 38 8 32 8 24L8 10Z" fill="#C9A84C"/>
+      <path d="M22 8L33 13L33 24C33 30 28 35 22 39C16 35 11 30 11 24L11 13Z" fill="#0D1B3E"/>
+      <text x="22" y="29" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="14" fill="#C9A84C">M</text>
+      <text x="48" y="26" font-family="Georgia,serif" font-weight="700" font-size="22" fill="#C9A84C" letter-spacing="1">MARC Chapel</text>
+      <rect x="48" y="30" width="160" height="1" fill="rgba(201,168,76,0.25)"/>
+      <text x="48" y="40" font-family="Arial,sans-serif" font-size="8" fill="#0D1B3E" letter-spacing="3">ASSEMBLIES OF GOD · GHANA</text>
+    </svg>
+  </a>
+</div>
+        </div>
+        
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+           <li><a href="program.html">Programs</a></li>
+            <li><a href="ministry.html">Ministries</a></li>
+           <li><a href="sermon.html">Sermons</a></li>
+            <li><a href="give.html">Give</a></li>
+           <li><a href="visit.html">Visit</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="burger" id="burger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-eyebrow">The Word of God</p>
+    <h1>Watch &amp; Listen · <em>Live &amp; On Demand</em></h1>
+    <div class="gold-rule"></div>
+    <p>Catch every message live or watch past sermons anytime. The Word is always available — wherever you are.</p>
+  </section>
+
+  <!-- LIVE SECTION -->
+  <section class="live-section">
+    <div class="live-header">
+      <div class="live-badge"><div class="live-dot"></div>Live</div>
+      <div>
+        <div class="live-title">Sunday Worship Service</div>
+        <div class="live-sub">Watch MARC.AG live on Youtube · Stream active when service is on</div>
+      </div>
+    </div>
+
+    <!--
+      FACEBOOK LIVE EMBED:
+      This automatically shows whatever is live on your Facebook page.
+      When not live, it shows your most recent video.
+      No changes needed — it updates automatically.
+    -->
+    <div class="live-embed">
+      <iframe
+        src="https://www.youtube.com/embed/live_stream?channel=YOUR_CHANNEL_ID"
+        width="100%" height="100%"
+        style="border:none;overflow:hidden"
+        scrolling="no"
+        frameborder="0"
+        allowfullscreen="true"
+        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+      </iframe>
+    </div>
+  </section>
+
+  <!-- FEATURED SERMON -->
+  <section class="featured-section">
+    <div class="section-heading"><h2>Latest Sermon</h2></div>
+    <div class="featured-card">
+      <div class="featured-video">
+        <!--
+          To update the featured sermon, replace y85LEmTdlME with the new YouTube video ID.
+          The video ID is the part after "watch?v=" or after "/live/" in the URL.
+        -->
+        <iframe
+          src="https://www.youtube.com/embed/y85LEmTdlME"
+          allowfullscreen
+          allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture">
+        </iframe>
+      </div>
+      <div class="featured-info">
+        <div class="featured-tag">Featured Message</div>
+        <h3>Walking in the Spirit — Sunday Service</h3>
+        <div class="featured-meta">Pastor · MARC.AG · Recent</div>
+        <p>A powerful message on what it means to live fully surrendered to the Holy Spirit in every area of life.</p>
+        <a class="watch-btn" href="https://www.youtube.com/live/y85LEmTdlME" target="_blank">▶ Watch Full Message</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTER -->
+  <div class="filter-wrap">
+    <button class="filter-btn active" data-filter="all">All Messages</button>
+    <button class="filter-btn" data-filter="sunday">Sunday Service</button>
+    <button class="filter-btn" data-filter="bible">Bible Study</button>
+    <button class="filter-btn" data-filter="youth">Youth</button>
+    <button class="filter-btn" data-filter="special">Special</button>
+  </div>
+
+  <!-- SERMONS GRID -->
+  <section class="sermons-section">
+    <div class="section-heading"><h2>Past Messages</h2></div>
+    <div class="sermons-grid" id="sermonsGrid">
+
+      <!--
+        HOW TO ADD A NEW SERMON CARD:
+        1. Copy one of the sermon-card divs below
+        2. Replace the YouTube video ID (e.g. ImX1SnyD9ks) in both the img src and onclick
+        3. Update the title, series and date
+        4. Set data-category to: sunday, bible, youth, or special
+
+        YouTube thumbnail URL format:
+        https://img.youtube.com/vi/YOUR_VIDEO_ID/mqdefault.jpg
+      -->
+
+      <div class="sermon-card" data-category="sunday" onclick="openModal('ImX1SnyD9ks')">
+        <div class="sermon-thumb">
+          <img src="https://img.youtube.com/vi/ImX1SnyD9ks/mqdefault.jpg" alt="Sermon thumbnail"/>
+          <div class="play-overlay"><div class="play-btn">▶</div></div>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-series">Sunday Service</div>
+          <div class="sermon-title">The Power of Prayer &amp; Intercession</div>
+          <div class="sermon-meta">Pastor · MARC.AG</div>
+        </div>
+      </div>
+
+      <div class="sermon-card" data-category="sunday" onclick="openModal('y85LEmTdlME')">
+        <div class="sermon-thumb">
+          <img src="https://img.youtube.com/vi/y85LEmTdlME/mqdefault.jpg" alt="Sermon thumbnail"/>
+          <div class="play-overlay"><div class="play-btn">▶</div></div>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-series">Sunday Service</div>
+          <div class="sermon-title">Walking in the Spirit</div>
+          <div class="sermon-meta">Pastor · MARC.AG</div>
+        </div>
+      </div>
+
+      <!-- PLACEHOLDER CARDS — replace with real YouTube IDs -->
+      
+    </div>
+  </section>
+
+  <!-- SCRIPTURE STRIP -->
+  <div class="scripture-strip">
+    <blockquote>"Faith comes by hearing, and hearing by the Word of God."</blockquote>
+    <cite>Romans 10:17</cite>
+  </div>
+
+  
+  <footer class="main-footer">
+    <div class="footer-container">
+        <!-- Column 1: Branding -->
+        <div class="footer-col">
+          
+            <p class="mission-text">Winning souls and making disciples for Christ. A legacy of faith since 1914.</p>
+     <hr> 
+            <p> <div class="social-links"></p>
+               <h3><p>OUR SOCIALS</p></h3>
+
+              <h3><p><a href="https://Facebook.com/profile.php?id=61564796714745" >Facebook</a></p>
+              <h3> <p><a href="https://instagram.com/@marc-ag-chapel">Instagram</a></p>
+               <p> <a href="https://tiktok.com/@marc.ag.chapel">Tiktok</a></p>
+               <p><a href="https://youtube.com/@MarcAGChapel">Youtube</a></p></h3>
+            </div>
+        </div>
+
+        <!-- Column 2: Navigation -->
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="program.html">Programs</a></li>
+                <li><a href="give.html">Give / Tithe</a></li>
+                
+                 <li><a href="ministry.html">Ministries</a></li>
+              <li><a href="sermon.html">Sermons</a></li>
+           <li><a href="visit.html">Visit</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="terms.html">Terms & Condition / Privacy Policy</a></li>
+              </ul>
+        </div>
+
+        <!-- Column 3: Contact & Times -->
+        <div class="footer-col">
+            <h4>Visit Us</h4>
+            <p><strong>Sunday:</strong> 8:00 AM & 10:00 AM</p>
+            <p><strong>Midweek:</strong> Wed 7:00 PM</p>
+           
+         <p>
+          <a style="text-decoration: none; color:#8989EE;" href="https://maps.app.goo.gl/XpBc7m8CyQR4v3mGA" target="_blank">
+           Ashaiman Middle-East, behind the Alinco Fuel Station, along the Timber Market Road
+        </a>
+         </p>
+         
+            <p>
+           <a style="text-decoration: none; color: #8989EE;" href="tel:+2338989238000" class="phone-link">
+          +233 923-8000
+           </a>
+           </p>
+           <p> <a style="text-decoration: none; color: #8989EE;"    href="mailto:contact@yourwebsite.com" class="email-link">
+           contact@marcag.com
+          </a>
+        </p>
+        <p>
+          <a style="text-decoration: none; color:#8989EE;" href="https://maps.app.goo.gl/XpBc7m8CyQR4v3mGA" target="_blank">
+    Find us on Google Maps
+</a>
+        </p>
+        
+          </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>&copy; 2026 MARC Assemblies of God Church, GHANA. All Rights Reserved. </p>
+    </div>
+</footer>
+  
+  <!-- FOOTER 
+  <div class="footer-bar">
+    © 2025 MARC.AG · Assemblies of God · All Rights Reserved &nbsp;·&nbsp;
+    <a href="#" onclick="resetCookies(); return false;" style="color:rgba(255,255,255,0.3);text-decoration:underline;font-size:0.68rem;">Cookie Settings</a>
+  </div>
+-->
+  <script src="sermons-data.js"></script>
+  <script src="sermon.js"></script>
+ <script src="cookies.js"></script>
+</body>
+</html>

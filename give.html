@@ -1,0 +1,774 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230D1B3E'/><path d='M32 7L52 15L52 34C52 46 43 54 32 58C21 54 12 46 12 34L12 15Z' fill='%23C9A84C'/><path d='M32 12L48 19L48 34C48 44 41 51 32 55C23 51 16 44 16 34L16 19Z' fill='%230D1B3E'/><text x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='22' fill='%23C9A84C'>M</text></svg>"/>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Give to MARC</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gold: #C9A84C; --gold-light: #F0D080; --gold-pale: #FDF5E0;
+      --navy: #0D1B3E; --navy-mid: #1A2F5A; --navy-light: #243A6B;
+      --cream: #FAF6EF; --white: #fff;
+      --text-dark: #0D1B3E; --text-muted: #5A6A85; --text-light: #8C9AB2;
+      --border: rgba(201,168,76,0.2);
+    }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text-dark); min-height: 100vh; }
+
+    /* ---- NAVBAR ---- */
+.navbar {
+  background: #ffffff;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #0D1B3E;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: goldenrod;
+  font-weight: 700;
+}
+
+/* Desktop nav links */
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 1.75rem;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: #0D1B3E;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+  color: #C9A84C;
+}
+
+/* Burger icon */
+.burger {
+  display: none;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.burger .line1,
+.burger .line2,
+.burger .line3 {
+  width: 22px;
+  height: 2px;
+  background: #0D1B3E;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* Mobile menu */
+.nav-links.mobile-open {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 64px;
+  left: 0;
+  right: 0;
+  background: #0D1B3E;
+  padding: 1rem 2rem 1.5rem;
+  border-top: 1px solid rgba(201,168,76,0.2);
+  z-index: 99;
+  gap: 0;
+  animation: slideDown 0.25s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.nav-links.mobile-open li {
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.nav-links.mobile-open li a {
+  display: block;
+  padding: 0.7rem 0;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.7);
+}
+
+.nav-links.mobile-open li:last-child {
+  border-bottom: none;
+}
+
+/* Burger animation when open */
+.burger.open .line1 {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.burger.open .line2 {
+  opacity: 0;
+}
+.burger.open .line3 {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .burger { display: flex; }
+}
+
+    /* ---- HERO ---- */
+    .hero { background: var(--navy); padding: 4.5rem 2rem 3.5rem; text-align: center; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: -60px; left: 50%; transform: translateX(-50%); width: 600px; height: 350px; background: radial-gradient(ellipse, rgba(201,168,76,0.1) 0%, transparent 70%); pointer-events: none; }
+    .hero-eyebrow { font-size: 0.72rem; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 900; color: var(--white); line-height: 1.15; margin-bottom: 1rem; }
+    .hero h1 em { color: var(--gold); font-style: normal; }
+    .gold-rule { width: 60px; height: 2px; background: var(--gold); margin: 0 auto 1.5rem; }
+    .hero p { color: rgba(255,255,255,0.6); font-size: 1rem; max-width: 520px; margin: 0 auto; line-height: 1.75; }
+
+    /* ---- SHARED ---- */
+    .s-eyebrow { font-size: 0.68rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
+    .s-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1.25rem; }
+    .section-wrap { padding: 3.5rem 2rem; max-width: 860px; margin: 0 auto; }
+
+    /* ---- WHY WE GIVE ---- */
+    .why-section { background: var(--white); }
+    .why-inner { max-width: 860px; margin: 0 auto; padding: 3.5rem 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+    .why-text p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.85; margin-bottom: 0.85rem; }
+    .why-verse { background: var(--navy); border-radius: 14px; padding: 2rem; text-align: center; border-left: 4px solid var(--gold); }
+    .why-verse blockquote { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--white); line-height: 1.7; margin-bottom: 0.6rem; font-style: italic; }
+    .why-verse cite { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+
+    /* ---- MOMO CARD ---- */
+    .momo-section { padding: 3.5rem 2rem; max-width: 860px; margin: 0 auto; }
+    .momo-card { background: var(--navy); border-radius: 20px; padding: 2.5rem; border: 2px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; }
+    /*.momo-left {}*/
+    .momo-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: #FFCC00; color: #000; font-size: 0.72rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 0.3rem 0.85rem; border-radius: 4px; margin-bottom: 1.25rem; }
+    .momo-badge span { font-size: 1rem; }
+    .momo-card h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--white); margin-bottom: 0.35rem; }
+    .momo-card > .momo-left > p { font-size: 0.82rem; color: rgba(255,255,255,0.5); margin-bottom: 1.5rem; line-height: 1.6; }
+    .momo-number-wrap { background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+    .momo-label { font-size: 0.62rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 0.3rem; }
+    .momo-number { font-family: 'Playfair Display', serif; font-size: 1.75rem; font-weight: 700; color: var(--gold); letter-spacing: 3px; }
+    .momo-name { font-size: 0.82rem; color: rgba(255,255,255,0.55); margin-top: 0.25rem; }
+    .copy-btn { display: flex; align-items: center; gap: 0.4rem; padding: 0.6rem 1.25rem; background: var(--gold); color: var(--navy); border: none; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: background 0.2s; letter-spacing: 0.5px; }
+    .copy-btn:hover { background: var(--gold-light); }
+    .copy-btn.copied { background: #2ECC71; color: var(--white); }
+   /* .momo-steps { }*/
+    .momo-steps h4 { font-size: 0.68rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+    .step-item { display: flex; gap: 0.85rem; margin-bottom: 1rem; align-items: flex-start; }
+    .step-item:last-child { margin-bottom: 0; }
+    .step-num { width: 28px; height: 28px; border-radius: 50%; background: rgba(201,168,76,0.15); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 700; color: var(--gold); flex-shrink: 0; }
+    .step-text { font-size: 0.82rem; color: rgba(255,255,255,0.6); line-height: 1.6; padding-top: 0.2rem; }
+    .step-text strong { color: var(--white); }
+
+    /* ---- GIVING FORM ---- */
+    .form-section { background: var(--navy-mid); padding: 3.5rem 2rem; }
+    .form-inner { max-width: 600px; margin: 0 auto; }
+    .form-inner .s-title { color: var(--white); }
+    .form-sub { font-size: 0.83rem; color: rgba(255,255,255,0.45); margin-bottom: 1.75rem; line-height: 1.6; }
+    .form-group { margin-bottom: 1.1rem; }
+    .form-group label { display: block; font-size: 0.7rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 0.4rem; }
+    .optional-tag { font-weight: 400; letter-spacing: 0; text-transform: none; font-size: 0.68rem; color: rgba(255,255,255,0.25); }
+    .form-input { width: 100%; padding: 0.65rem 0.9rem; border-radius: 8px; border: 1.5px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.07); font-family: 'DM Sans', sans-serif; font-size: 0.88rem; color: var(--white); outline: none; transition: border-color 0.2s, background 0.2s; appearance: none; }
+    .form-input::placeholder { color: rgba(255,255,255,0.25); }
+    .form-input:focus { border-color: var(--gold); background: rgba(255,255,255,0.1); }
+    .form-select { cursor: pointer; color: rgba(255,255,255,0.6); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23C9A84C' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.85rem center; background-color: rgba(255,255,255,0.07); padding-right: 2.5rem; }
+    .form-select option { color: var(--text-dark); background: var(--white); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+    .give-btn { width: 100%; padding: 0.95rem; background: var(--gold); color: var(--navy); border: none; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; margin-top: 0.5rem; transition: background 0.2s, transform 0.1s; box-shadow: 0 4px 16px rgba(201,168,76,0.3); }
+    .give-btn:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .give-btn:active { transform: translateY(0); }
+    .give-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .anon-note { font-size: 0.75rem; color: rgba(255,255,255,0.3); margin-top: 0.75rem; text-align: center; line-height: 1.5; }
+
+    /* ---- SUCCESS MODAL ---- */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(13,27,62,0.6); z-index: 999; align-items: center; justify-content: center; }
+    .modal-overlay.show { display: flex; }
+    .modal-box { background: var(--white); border-radius: 20px; padding: 2rem 2.5rem; text-align: center; max-width: 320px; width: 90%; border-top: 4px solid var(--gold); animation: popIn 0.3s ease; }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+    .modal-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+    .modal-box h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--text-dark); margin-bottom: 0.5rem; }
+    .modal-box p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1.5rem; }
+    .modal-close { padding: 0.6rem 1.75rem; background: var(--gold); color: var(--navy); border: none; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 700; cursor: pointer; letter-spacing: 1px; transition: background 0.2s; }
+    .modal-close:hover { background: var(--gold-light); }
+
+    /* ---- GIVING CATEGORIES ---- */
+    .categories-section { padding: 3.5rem 2rem; max-width: 860px; margin: 0 auto; }
+    .categories-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; }
+    .category-card { background: var(--white); border-radius: 14px; padding: 1.25rem; border: 1px solid var(--border); text-align: center; }
+    .category-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .category-card h4 { font-size: 0.88rem; font-weight: 600; color: var(--text-dark); margin-bottom: 0.3rem; }
+    .category-card p { font-size: 0.75rem; color: var(--text-muted); line-height: 1.5; }
+
+    /* ---- FAQ ---- */
+    .faq-section { background: var(--white); padding: 3.5rem 2rem; }
+    .faq-inner { max-width: 860px; margin: 0 auto; }
+    .faq-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+    .faq-card { background: var(--cream); border-radius: 12px; padding: 1.25rem; border: 1px solid var(--border); }
+    .faq-card h4 { font-size: 0.88rem; font-weight: 600; color: var(--text-dark); margin-bottom: 0.4rem; }
+    .faq-card p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* ---- FOOTER ---- */
+    .footer-cta { background: var(--navy); text-align: center; padding: 2.5rem 2rem; border-top: 1px solid var(--border); }
+    .footer-cta h2 { font-family: 'Playfair Display', serif; color: var(--white); font-size: 1.4rem; margin-bottom: 0.5rem; }
+    .footer-cta p { color: rgba(255,255,255,0.5); font-size: 0.85rem; margin-bottom: 1.25rem; }
+    .btn-gold { display: inline-block; padding: 0.7rem 2rem; background: var(--gold); color: var(--navy); font-weight: 700; font-size: 0.85rem; border-radius: 8px; text-decoration: none; letter-spacing: 1px; text-transform: uppercase; transition: background 0.2s; }
+    .btn-gold:hover { background: var(--gold-light); }
+    .footer-bar { background: #070F23; text-align: center; padding: 1rem; font-size: 0.72rem; color: rgba(255,255,255,0.3); letter-spacing: 1px; }
+    .footer-bar a { color: rgba(255,255,255,0.3); text-decoration: underline; }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 768px) {
+      .why-inner { grid-template-columns: 1fr; }
+      .momo-card { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .burger { display: flex; }
+      .momo-section, .categories-section { padding: 2rem 1rem; }
+    }
+.main-footer {
+    background-color: #1d2038;
+    color: #ffffff;
+    padding: 60px 20px 20px;
+    font-family: sans-serif;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 columns on PC */
+    gap: 40px;
+}
+
+.footer-col h4 {
+    color: #fff;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+/* Underline effect for headers */
+.footer-col h4::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 2px;
+    background: #fff;
+    margin-top: 8px;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 12px;
+}
+
+.footer-col ul li a {
+    color: #8989EE; /* Subtle grey-white */
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: #ffffff;
+}
+
+.mission-text {
+    line-height: 1.6;
+    color: #cbd5e0;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.9rem;
+    color: #a0aec0;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .footer-container {
+        grid-template-columns: 1fr; /* Stacks to 1 column on phone */
+        text-align: center;
+    }
+
+    .footer-col h4::after {
+        margin: 8px auto; /* Centers the underline on mobile */
+    }
+}
+.footer-col p {margin-top: 15px;}
+
+.social-links{ margin-top: 30px;}
+.social-links a{text-decoration: none; color: rgb(137, 137, 238);}
+.social-links a:hover{color: white; transition: 0.5s;}
+.social-links p{margin-top: 20px;}
+
+  </style>
+</head>
+<body>
+
+  <!-- SUCCESS MODAL -->
+  <div class="modal-overlay" id="giveModal">
+    <div class="modal-box">
+      <div class="modal-icon"></div>
+      <h3>Thank You for Giving!</h3>
+      <p>Your giving record has been received. Every seed sown here counts for eternity. God bless you abundantly!</p>
+      <button class="modal-close" id="giveModalClose">Close</button>
+    </div>
+  </div>
+
+ <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+  <a href="index.html" style="text-decoration:none;">
+    <svg height="44" viewBox="0 0 230 44" xmlns="http://www.w3.org/2000/svg">
+      <path d="M22 4L36 10L36 24C36 32 30 38 22 42C14 38 8 32 8 24L8 10Z" fill="#C9A84C"/>
+      <path d="M22 8L33 13L33 24C33 30 28 35 22 39C16 35 11 30 11 24L11 13Z" fill="#0D1B3E"/>
+      <text x="22" y="29" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="14" fill="#C9A84C">M</text>
+      <text x="48" y="26" font-family="Georgia,serif" font-weight="700" font-size="22" fill="#C9A84C" letter-spacing="1">MARC Chapel</text>
+      <rect x="48" y="30" width="160" height="1" fill="rgba(201,168,76,0.25)"/>
+      <text x="48" y="40" font-family="Arial,sans-serif" font-size="8" fill="#0D1B3E" letter-spacing="3">ASSEMBLIES OF GOD · GHANA</text>
+    </svg>
+  </a>
+</div>
+        </div>
+        
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+           <li><a href="program.html">Programs</a></li>
+            <li><a href="ministry.html">Ministries</a></li>
+           <li><a href="sermon.html">Sermons</a></li>
+            <li><a href="give.html">Give</a></li>
+           <li><a href="visit.html">Visit</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="burger" id="burger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-eyebrow">Support the Work</p>
+    <h1>Give &amp; <em>Make a Difference</em></h1>
+    <div class="gold-rule"></div>
+    <p>Your generosity fuels the mission of MARC.AG — from Sunday services to community outreach, every seed sown makes an eternal difference.</p>
+  </section>
+
+  <!-- WHY WE GIVE -->
+  <section class="why-section">
+    <div class="why-inner">
+      <div class="why-text">
+        <p class="s-eyebrow">The heart of giving</p>
+        <h2 class="s-title">Why We Give</h2>
+        <p>At MARC.AG, giving is not an obligation — it is an act of worship. We give because God first gave to us, and because we believe that every resource placed in His hands multiplies beyond what we can imagine.</p>
+        <p>Your tithes and offerings sustain the ministry, support our leaders, fund outreach to the lost, and bless families in need. When you give to MARC.AG, you are investing in souls, in community, and in the Kingdom of God.</p>
+        <p>We are committed to financial accountability and stewardship. Every cedi given is handled with integrity and used purposefully for the advancement of the Gospel.</p>
+      </div>
+      <div class="why-verse">
+        <blockquote>"Each of you should give what you have decided in your heart to give, not reluctantly or under compulsion, for God loves a cheerful giver."</blockquote>
+        <cite>2 Corinthians 9:7</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOMO PAYMENT -->
+  <section class="momo-section">
+    <p class="s-eyebrow">How to give</p>
+    <h2 class="s-title">MTN Mobile Money</h2>
+    <div class="momo-card">
+      <div class="momo-left">
+        <div class="momo-badge"><span></span> MTN MoMo</div>
+        <h3>Send via Mobile Money</h3>
+        <p>Use the number below to send your offering directly via MTN Mobile Money. Quick, safe, and instant.</p>
+        <div class="momo-number-wrap">
+          <div class="momo-label">MoMo Number</div>
+          <!-- Replace XXXXXXXXXX with your real MoMo number -->
+          <div class="momo-number" id="momoNumber">XXXXXXXXXX</div>
+          <div class="momo-name">Account Name: XXXXXXXXXX</div>
+        </div>
+        <button class="copy-btn" id="copyBtn" onclick="copyNumber()">
+           Copy Number
+        </button>
+      </div>
+      <div class="momo-steps">
+        <h4>Step by Step</h4>
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-text">Dial <strong>*170#</strong> on your MTN line or open the <strong>MoMo app</strong></div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-text">Select <strong>Transfer Money</strong> → <strong>MoMo User</strong></div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-text">Enter the MARC.AG MoMo number: <strong>XXXXXXXXXX</strong></div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-text">Enter your <strong>amount</strong> and confirm the account name</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">5</div>
+          <div class="step-text">Enter your <strong>PIN</strong> to complete the transaction</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">6</div>
+          <div class="step-text">Fill in the <strong>giving form below</strong> to log your offering</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GIVING FORM -->
+  <section class="form-section">
+    <div class="form-inner">
+      <p class="s-eyebrow" style="color:var(--gold);">Log your giving</p>
+      <h2 class="s-title">Giving Record Form</h2>
+      <p class="form-sub">After sending your MoMo payment, fill this form to log your giving. Name and phone are optional — you may give anonymously.</p>
+
+      <!--
+        GOOGLE FORM SETUP — 5 fields:
+          1. Name      (Short answer) — Not required
+          2. Phone     (Short answer) — Not required
+          3. Amount    (Short answer) — Required
+          4. Purpose   (Short answer) — Required
+          5. Note      (Paragraph)    — Not required
+
+        Replace GOOGLE_FORM_URL and all entry IDs below
+      -->
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="giveName">Your Name <span class="optional-tag">(optional)</span></label>
+          <input class="form-input" id="giveName" type="text" placeholder="Or leave blank to give anonymously"/>
+        </div>
+        <div class="form-group">
+          <label for="givePhone">Phone Number <span class="optional-tag">(optional)</span></label>
+          <input class="form-input" id="givePhone" type="tel" placeholder="+233 XX XXX XXXX"/>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="giveAmount">Amount (GHS) <span style="color:#E53E3E;font-size:0.7rem;">*</span></label>
+          <input class="form-input" id="giveAmount" type="number" placeholder="e.g. 50"/>
+        </div>
+        <div class="form-group">
+          <label for="givePurpose">Purpose of Giving <span style="color:#E53E3E;font-size:0.7rem;">*</span></label>
+          <select class="form-input form-select" id="givePurpose">
+            <option value="">— Select purpose —</option>
+            <option value="Tithe">Tithe</option>
+            <option value="Offering">Offering</option>
+            <option value="Welfare">Welfare</option>
+            <option value="Covenant Seed">Covenant Seed</option>
+            <option value="Mission Project">Mission Project</option>
+            <option value="Outreach">Outreach</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="giveNote">Additional Note <span class="optional-tag">(optional)</span></label>
+        <input class="form-input" id="giveNote" type="text" placeholder="Any message or dedication..."/>
+      </div>
+
+      <button class="give-btn" id="giveSubmit"> &nbsp; Submit Giving Record</button>
+      <p class="anon-note">Your giving record is kept confidential and seen only by authorised church leadership. Anonymous giving is fully supported.</p>
+    </div>
+  </section>
+
+  <!-- GIVING CATEGORIES -->
+  <section class="categories-section">
+    <p class="s-eyebrow">Where your giving goes</p>
+    <h2 class="s-title">What Your Gift Supports</h2>
+    <div class="categories-grid">
+      <div class="category-card">
+        <div class="category-icon"></div>
+        <h4>Tithes &amp; Offerings</h4>
+        <p>Sustaining the ministry, paying our leaders, and keeping the church running for the glory of God.</p>
+      </div>
+      <div class="category-card">
+        <div class="category-icon"></div>
+        <h4>Building Fund</h4>
+        <p>Developing and maintaining the church facilities so we can serve our congregation and community better.</p>
+      </div>
+      <div class="category-card">
+        <div class="category-icon"></div>
+        <h4>Mission &amp; Outreach</h4>
+        <p>Taking the Gospel beyond our four walls — into communities, schools, and nations.</p>
+      </div>
+      <div class="category-card">
+        <div class="category-icon"></div>
+        <h4>Welfare &amp; Benevolence</h4>
+        <p>Supporting families in need within our congregation and community with practical, tangible help.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="faq-inner">
+      <p class="s-eyebrow">Good to know</p>
+      <h2 class="s-title">Giving FAQs</h2>
+      <div class="faq-grid">
+        <div class="faq-card">
+          <h4>Is my giving confidential?</h4>
+          <p>Yes. All giving records are kept strictly confidential and are accessible only to authorised church leadership. Anonymous giving is fully supported.</p>
+        </div>
+        <div class="faq-card">
+          <h4>Can I give anonymously?</h4>
+          <p>Absolutely. Simply leave the Name and Phone fields blank when filling the giving record form. Your gift is equally valued and received.</p>
+        </div>
+        <div class="faq-card">
+          <h4>Do I get a receipt?</h4>
+          <p>Your MoMo transaction confirmation serves as your receipt. If you need an official church acknowledgement, please contact the church office.</p>
+        </div>
+        <div class="faq-card">
+          <h4>Can I give regularly?</h4>
+          <p>Yes — you can set up a recurring MoMo transfer on your own schedule. Many members give weekly or monthly as a consistent act of worship.</p>
+        </div>
+        <div class="faq-card">
+          <h4>Is my money used responsibly?</h4>
+          <p>MARC.AG is committed to financial integrity and accountability. All funds are managed by authorised leadership and used purposefully for ministry.</p>
+        </div>
+        <div class="faq-card">
+          <h4>What if I have a question?</h4>
+          <p>Reach out to us via the Contact page or speak to any of our leaders on Sunday. We are always happy to help and answer any questions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+   <!-- FOOTER CTA -->
+  <section class="footer-cta">
+    <h2>Every Seed Sown Counts for Eternity</h2>
+    <p>Thank you for partnering with MARC.AG in the work of the Kingdom.</p>
+    <a class="btn-gold" href="contact.html">Get in Touch</a>
+  </section>
+
+   <footer class="main-footer">
+    <div class="footer-container">
+        <!-- Column 1: Branding -->
+        <div class="footer-col">
+          
+            <p class="mission-text">Winning souls and making disciples for Christ. A legacy of faith since 1914.</p>
+     <hr> 
+            <p> <div class="social-links"></p>
+               <h3><p>OUR SOCIALS</p></h3>
+
+              <h3><p><a href="https://Facebook.com/profile.php?id=61564796714745" >Facebook</a></p>
+              <h3> <p><a href="https://instagram.com/@marc-ag-chapel">Instagram</a></p>
+               <p> <a href="https://tiktok.com/@marc.ag.chapel">Tiktok</a></p>
+               <p><a href="https://youtube.com/@MarcAGChapel">Youtube</a></p></h3>
+            </div>
+        </div>
+
+        <!-- Column 2: Navigation -->
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="program.html">Programs</a></li>
+                <li><a href="give.html">Give / Tithe</a></li>
+                
+                 <li><a href="ministry.html">Ministries</a></li>
+              <li><a href="sermon.html">Sermons</a></li>
+           <li><a href="visit.html">Visit</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="terms.html">Terms & Condition / Privacy Policy</a></li>
+              </ul>
+        </div>
+
+        <!-- Column 3: Contact & Times -->
+        <div class="footer-col">
+            <h4>Visit Us</h4>
+            <p><strong>Sunday:</strong> 8:00 AM & 10:00 AM</p>
+            <p><strong>Midweek:</strong> Wed 7:00 PM</p>
+           
+         <p>
+          <a style="text-decoration: none; color:#8989EE;" href="https://maps.app.goo.gl/XpBc7m8CyQR4v3mGA" target="_blank">
+           Ashaiman Middle-East, behind the Alinco Fuel Station, along the Timber Market Road
+        </a>
+         </p>
+         
+            <p>
+           <a style="text-decoration: none; color: #8989EE;" href="tel:+2338989238000" class="phone-link">
+          +233 923-8000
+           </a>
+           </p>
+           <p> <a style="text-decoration: none; color: #8989EE;"    href="mailto:contact@yourwebsite.com" class="email-link">
+           contact@marcag.com
+          </a>
+        </p>
+        <p>
+          <a style="text-decoration: none; color:#8989EE;" href="https://maps.app.goo.gl/XpBc7m8CyQR4v3mGA" target="_blank">
+    Find us on Google Maps
+</a>
+        </p>
+        
+          </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>&copy; 2026 MARC Assemblies of God Church. All Rights Reserved.</p>
+    </div>
+</footer>
+
+  <script>
+    /* ---- COPY MOMO NUMBER ---- */
+    function copyNumber() {
+      const number = document.getElementById('momoNumber').textContent;
+      navigator.clipboard.writeText(number).then(function () {
+        const btn = document.getElementById('copyBtn');
+        btn.textContent = ' Copied!';
+        btn.classList.add('copied');
+        setTimeout(function () {
+          btn.innerHTML = ' Copy Number';
+          btn.classList.remove('copied');
+        }, 2500);
+      });
+    }
+
+    /* ---- GOOGLE FORM CONFIG ---- */
+    /*
+      SETUP:
+      1. Create a Google Form with 5 fields (all Short Answer except Note which is Paragraph):
+           - Name     (not required)
+           - Phone    (not required)
+           - Amount   (required)
+           - Purpose  (not required — JS sends it)
+           - Note     (not required)
+      2. Get entry IDs via the pre-filled link method
+      3. Replace the values below
+    */
+    const GOOGLE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScGJ0zNOrNZYvxXnl5uPjCEFMKE9VLOjmy__7BYhkDCbu8d3Q/formResponse';
+    const ENTRY_IDS = {
+      name:    'entry.2005620554',
+      phone:   'entry.1045781291',
+      amount:  'entry.1065046570',
+      purpose: 'entry.1166974658',
+      note:    'entry.839337160',
+    };
+
+    /* ---- FORM SUBMISSION ---- */
+    document.getElementById('giveSubmit').addEventListener('click', function () {
+      const name    = document.getElementById('giveName').value.trim();
+      const phone   = document.getElementById('givePhone').value.trim();
+      const amount  = document.getElementById('giveAmount').value.trim();
+      const purpose = document.getElementById('givePurpose').value;
+      const note    = document.getElementById('giveNote').value.trim();
+
+      if (!amount) {
+        alert('Please enter the amount you gave.');
+        document.getElementById('giveAmount').focus();
+        return;
+      }
+      if (!purpose) {
+        alert('Please select the purpose of your giving.');
+        document.getElementById('givePurpose').focus();
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append(ENTRY_IDS.name,    name    || 'Anonymous');
+      formData.append(ENTRY_IDS.phone,   phone   || 'Not provided');
+      formData.append(ENTRY_IDS.amount,  'GHS ' + amount);
+      formData.append(ENTRY_IDS.purpose, purpose);
+      formData.append(ENTRY_IDS.note,    note);
+
+      const btn = document.getElementById('giveSubmit');
+      btn.disabled    = true;
+      btn.textContent = 'Submitting...';
+
+      fetch(GOOGLE_FORM_URL, {
+        method: 'POST',
+        body: formData,
+        mode: 'no-cors',
+      })
+      .then(function () { showModal(); resetForm(); })
+      .catch(function () { showModal(); resetForm(); })
+      .finally(function () {
+        btn.disabled  = false;
+        btn.innerHTML = ' &nbsp; Submit Giving Record';
+      });
+    });
+
+    function showModal() {
+      document.getElementById('giveModal').classList.add('show');
+    }
+
+    document.getElementById('giveModalClose').addEventListener('click', function () {
+      document.getElementById('giveModal').classList.remove('show');
+    });
+
+    document.getElementById('giveModal').addEventListener('click', function (e) {
+      if (e.target === this) this.classList.remove('show');
+    });
+
+    function resetForm() {
+      document.getElementById('giveName').value    = '';
+      document.getElementById('givePhone').value   = '';
+      document.getElementById('giveAmount').value  = '';
+      document.getElementById('givePurpose').value = '';
+      document.getElementById('giveNote').value    = '';
+    }
+
+    /* ---- MOBILE NAV ---- */
+    const burger   = document.getElementById('burger');
+    const navLinks = document.getElementById('nav-links');
+    burger.addEventListener('click', function () {
+      burger.classList.toggle('open');
+      navLinks.classList.toggle('mobile-open');
+    });
+    navLinks.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        burger.classList.remove('open');
+        navLinks.classList.remove('mobile-open');
+      });
+    });
+
+    
+// Auto highlight active nav link
+const currentPage = window.location.pathname.split('/').pop();
+document.querySelectorAll('.nav-links a').forEach(link => {
+  if (link.getAttribute('href') === currentPage) {
+    link.classList.add('active');
+  }
+});
+  </script>
+  <script src="cookies.js"></script>
+</body>
+</html>

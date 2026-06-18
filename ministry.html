@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230D1B3E'/><path d='M32 7L52 15L52 34C52 46 43 54 32 58C21 54 12 46 12 34L12 15Z' fill='%23C9A84C'/><path d='M32 12L48 19L48 34C48 44 41 51 32 55C23 51 16 44 16 34L16 19Z' fill='%230D1B3E'/><text x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='22' fill='%23C9A84C'>M</text></svg>"/>
+
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MARC Ministries</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="ministry.css"/>
+</head>
+<body>
+
+  <!-- ===================== JOIN BOTTOM SHEET MODAL ===================== -->
+  <div class="join-overlay" id="joinOverlay">
+    <div class="join-sheet" id="joinSheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div>
+          <p class="sheet-eyebrow">Join Ministry</p>
+          <h3 id="sheetMinistryName">Men's Ministry</h3>
+        </div>
+        <button class="sheet-close" id="sheetClose">✕</button>
+      </div>
+      <p class="sheet-sub">We'd love to have you. Fill in your details and we'll be in touch.</p>
+
+      <input type="hidden" id="joinMinistry"/>
+
+      <div class="sheet-form" id="sheetForm">
+        <div class="sheet-form-group">
+          <label for="joinName">Your Name</label>
+          <input class="sheet-input" id="joinName" type="text" placeholder="e.g. Kofi Mensah"/>
+        </div>
+        <div class="sheet-form-group">
+          <label for="joinPhone">Phone Number</label>
+          <input class="sheet-input" id="joinPhone" type="tel" placeholder="+233 XX XXX XXXX"/>
+        </div>
+        <div class="sheet-form-group">
+          <label for="joinNote">Tell us about yourself <span class="optional">(optional)</span></label>
+          <textarea class="sheet-input" id="joinNote" placeholder="A short intro — who you are, why you want to join..."></textarea>
+        </div>
+        <button class="sheet-submit" id="sheetSubmit">
+          ✔ &nbsp; Submit &amp; Join
+        </button>
+      </div>
+
+      <!-- Success state -->
+      <div class="sheet-success" id="sheetSuccess">
+       
+        <h4>You're Welcome!</h4>
+        <p>Your request has been received. A leader from <strong id="successMinistry"></strong> will reach out to you soon. God bless you!</p>
+        <button class="sheet-close-btn" id="successClose">Close</button>
+      </div>
+    </div>
+  </div>
+  <!-- ================================================================== -->
+
+ <!-- Navigation -->
+    <nav class="navbar">
+       <div class="logo">
+  <a href="index.html" style="text-decoration:none;">
+    <svg height="44" viewBox="0 0 230 44" xmlns="http://www.w3.org/2000/svg">
+      <path d="M22 4L36 10L36 24C36 32 30 38 22 42C14 38 8 32 8 24L8 10Z" fill="#C9A84C"/>
+      <path d="M22 8L33 13L33 24C33 30 28 35 22 39C16 35 11 30 11 24L11 13Z" fill="#0D1B3E"/>
+      <text x="22" y="29" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="14" fill="#C9A84C">M</text>
+      <text x="48" y="26" font-family="Georgia,serif" font-weight="700" font-size="22" fill="#C9A84C" letter-spacing="1">MARC Chapel</text>
+      <rect x="48" y="30" width="160" height="1" fill="rgba(201,168,76,0.25)"/>
+      <text x="48" y="40" font-family="Arial,sans-serif" font-size="8" fill="#0D1B3E" letter-spacing="3">ASSEMBLIES OF GOD · GHANA</text>
+    </svg>
+  </a>
+</div>
+        </div>
+        
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+           <li><a href="program.html">Programs</a></li>
+            <li><a href="ministry.html">Ministries</a></li>
+           <li><a href="sermon.html">Sermons</a></li>
+            <li><a href="give.html">Give</a></li>
+           <li><a href="visit.html">Visit</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="burger" id="burger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-eyebrow">Who we are</p>
+    <h1>Our <em>Ministries</em></h1>
+    <div class="gold-rule"></div>
+    <p>Every person has a place here. Our ministries are communities where you grow in faith, build real relationships, and discover your purpose.</p>
+  </section>
+
+  <!-- MINISTRY CARDS -->
+  <section class="ministries-section">
+    <h2 class="section-heading">Ministry Groups</h2>
+
+    <!-- MEN'S MINISTRY -->
+    <div class="ministry-card">
+      <div class="card-banner banner-men"></div>
+      <div class="card-inner">
+        <div class="card-icon-col">
+          <div class="ministry-icon icon-men">MM</div>
+          <div class="ministry-label">Ministry</div>
+          <div class="ministry-name">Men of MARC</div>
+        </div>
+        <div class="card-content">
+          <h2>Men's Ministry</h2>
+          <p class="card-tagline tagline-men">Iron Sharpens Iron</p>
+          <p>A brotherhood built on the Word of God — raising men of integrity, character, and purpose who lead families, serve communities, and walk boldly in their calling.</p>
+          <div class="leadership-strip">
+            <p class="leadership-label">Leadership</p>
+            <div class="leaders-row">
+              <div class="leader-card"><div class="avatar av-men">JA</div><div class="leader-name">John Asante</div><div class="leader-role">President</div></div>
+              <div class="leader-card"><div class="avatar av-men">KM</div><div class="leader-name">Kofi Mensah</div><div class="leader-role">Vice President</div></div>
+              <div class="leader-card"><div class="avatar av-men">EB</div><div class="leader-name">Emmanuel Boateng</div><div class="leader-role">Secretary</div></div>
+            </div>
+          </div>
+          
+          <div class="activities-grid">
+            <div class="activity-pill pill-men"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Bible Study</div>
+            <div class="activity-pill pill-men"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Prayer Breakfast</div>
+            <div class="activity-pill pill-men"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Mentorship</div>
+            <div class="activity-pill pill-men"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Family Retreats</div>
+          </div>
+          <div class="card-footer">
+            <div class="meet-info">Meets <strong>every Saturday</strong> · 7:00 AM</div>
+            <button class="join-btn btn-men" data-ministry="Men's Ministry">Join the MARC MEN →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WOMEN'S MINISTRY -->
+    <div class="ministry-card">
+      <div class="card-banner banner-women"></div>
+      <div class="card-inner">
+        <div class="card-icon-col" style="background:#3D0C1F;">
+          <div class="ministry-icon icon-women">WM</div>
+          <div class="ministry-label">Ministry</div>
+          <div class="ministry-name">Women of MARC</div>
+        </div>
+        <div class="card-content">
+          <h2>Women's Ministry</h2>
+          <p class="card-tagline tagline-women">Arise &amp; Shine</p>
+          <p>A sisterhood of faith — encouraging, empowering, and equipping every woman to discover her identity in Christ and step boldly into her calling.</p>
+          <div class="leadership-strip">
+            <p class="leadership-label">Leadership</p>
+            <div class="leaders-row">
+              <div class="leader-card"><div class="avatar av-women">AA</div><div class="leader-name">Abena Adjei</div><div class="leader-role">President</div></div>
+              <div class="leader-card"><div class="avatar av-women">GD</div><div class="leader-name">Grace Darko</div><div class="leader-role">Vice President</div></div>
+              <div class="leader-card"><div class="avatar av-women">EO</div><div class="leader-name">Efua Owusu</div><div class="leader-role">Secretary</div></div>
+            </div>
+          </div>
+         
+          <div class="activities-grid">
+            <div class="activity-pill pill-women"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>Prayer Circle</div>
+            <div class="activity-pill pill-women"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Bible Study</div>
+            <div class="activity-pill pill-women"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Conferences</div>
+            <div class="activity-pill pill-women"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Mentorship</div>
+          </div>
+          <div class="card-footer">
+            <div class="meet-info">Meets <strong>every Tuesday</strong> · 6:00 PM</div>
+            <button class="join-btn btn-women" data-ministry="Women's Ministry">Join MARC WOMEN →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- YOUTH MINISTRY -->
+    <div class="ministry-card">
+      <div class="card-banner banner-youth"></div>
+      <div class="card-inner">
+        <div class="card-icon-col" style="background:#2A1800;">
+          <div class="ministry-icon icon-youth">YM</div>
+          <div class="ministry-label">Ministry</div>
+          <div class="ministry-name">MARC Youth</div>
+        </div>
+        <div class="card-content">
+          <h2>Youth Ministry</h2>
+          <p class="card-tagline tagline-youth">Generation on Fire</p>
+          <p>A movement of young people passionate about God — a space to encounter Him authentically, grow in community, and be released into purpose. Ages 13–25.</p>
+          <div class="leadership-strip">
+            <p class="leadership-label">Leadership</p>
+            <div class="leaders-row">
+              <div class="leader-card"><div class="avatar av-youth">SA</div><div class="leader-name">Samuel Agyei</div><div class="leader-role">President</div></div>
+              <div class="leader-card"><div class="avatar av-youth">RO</div><div class="leader-name">Ruth Ofori</div><div class="leader-role">Vice President</div></div>
+              <div class="leader-card"><div class="avatar av-youth">DK</div><div class="leader-name">Daniel Kumi</div><div class="leader-role">Secretary</div></div>
+            </div>
+          </div>
+          
+          <div class="activities-grid">
+            <div class="activity-pill pill-youth"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>Worship Nights</div>
+            <div class="activity-pill pill-youth"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Bible Challenges</div>
+            <div class="activity-pill pill-youth"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l4-8 4 4 4-6 4 10"/></svg>Youth Camps</div>
+            <div class="activity-pill pill-youth"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>Leadership School</div>
+          </div>
+          <div class="card-footer">
+            <div class="meet-info">Meets <strong>every Saturday</strong> · 4:00 PM · Ages 13–25</div>
+            <button class="join-btn btn-youth" data-ministry="Youth Ministry">Join MARC YOUTH →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHILDREN'S MINISTRY -->
+    <div class="ministry-card">
+      <div class="card-banner banner-children"></div>
+      <div class="card-inner">
+        <div class="card-icon-col" style="background:#03231A;">
+          <div class="ministry-icon icon-children">CM</div>
+          <div class="ministry-label">Ministry</div>
+          <div class="ministry-name">MARC Kids</div>
+        </div>
+        <div class="card-content">
+          <h2>Children's Ministry</h2>
+          <p class="card-tagline tagline-children">Little Lights, Big Faith</p>
+          <p>A fun, safe, and Spirit-filled environment where kids aged 3–12 encounter the love of God through worship, Bible stories, creative activities, and prayer.</p>
+          <div class="leadership-strip">
+            <p class="leadership-label">Leadership</p>
+            <div class="leaders-row">
+              <div class="leader-card"><div class="avatar av-children">MA</div><div class="leader-name">Mary Amponsah</div><div class="leader-role">President</div></div>
+              <div class="leader-card"><div class="avatar av-children">PO</div><div class="leader-name">Peter Osei</div><div class="leader-role">Vice President</div></div>
+              <div class="leader-card"><div class="avatar av-children">HA</div><div class="leader-name">Hannah Atta</div><div class="leader-role">Secretary</div></div>
+            </div>
+          </div>
+          
+          <div class="activities-grid">
+            <div class="activity-pill pill-children"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>Sunday School</div>
+            <div class="activity-pill pill-children"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/></svg>Kids Worship</div>
+            <div class="activity-pill pill-children"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>Bible Adventures</div>
+            <div class="activity-pill pill-children"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>Creative Arts</div>
+          </div>
+          <div class="card-footer">
+            <div class="meet-info">Meets <strong>every Sunday</strong> · 9:00 AM · Ages 3–12</div>
+            <button class="join-btn btn-children" data-ministry="Children's Ministry">Enrol Your Child →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- SCRIPTURE BANNER -->
+  <div class="quote-banner">
+    <blockquote>"From him the whole body, joined and held together by every supporting ligament, grows and builds itself up in love."</blockquote>
+    <cite>Ephesians 4:16</cite>
+  </div>
+
+  <!-- GET INVOLVED -->
+  <section class="involve-section">
+    <h2 class="section-heading">How to Get Involved</h2>
+    <div class="involve-grid">
+      <div class="involve-card"><h4>Visit a Meeting</h4><p>Show up to any ministry meeting. You are always welcome — no sign-up needed.</p></div>
+      <div class="involve-card"><h4>Contact a Leader</h4><p>Reach out to a ministry leader directly and they'll help you find your place.</p></div>
+      <div class="involve-card"><h4>Volunteer</h4><p>Use your gifts to serve. Every ministry has volunteer opportunities waiting for you.</p></div>
+      <div class="involve-card"><h4>Start with Prayer</h4><p>Not sure where to begin? Our prayer team is always available to guide you.</p></div>
+    </div>
+  </section>
+
+  <footer class="main-footer">
+    <div class="footer-container">
+        <!-- Column 1: Branding -->
+        <div class="footer-col">
+          
+            <p class="mission-text">Winning souls and making disciples for Christ. A legacy of faith since 1914.</p>
+     <hr> 
+            <p> <div class="social-links"></p>
+               <h3><p>OUR SOCIALS</p></h3>
+
+              <h3><p><a href="https://Facebook.com/profile.php?id=61564796714745" >Facebook</a></p>
+              <h3> <p><a href="https://instagram.com/@marc-ag-chapel">Instagram</a></p>
+               <p> <a href="https://tiktok.com/@marc.ag.chapel">Tiktok</a></p>
+               <p><a href="https://youtube.com/@MarcAGChapel">Youtube</a></p></h3>
+            </div>
+        </div>
+
+        <!-- Column 2: Navigation -->
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="about2.html">About Us</a></li>
+                <li><a href="program.html">Programs</a></li>
+                <li><a href="give.html">Give / Tithe</a></li>
+                
+                 <li><a href="ministry2.html">Ministries</a></li>
+              <li><a href="sermon.html">Sermons</a></li>
+           <li><a href="visit.html">Visit</a></li>
+            <li><a href="conttact.html">Contact</a></li>
+            <li><a href="terms.html">Terms & Condition / Privacy Policy</a></li>
+              </ul>
+        </div>
+
+        <!-- Column 3: Contact & Times -->
+        <div class="footer-col">
+            <h4>Visit Us</h4>
+            <p><strong>Sunday:</strong> 8:00 AM & 10:00 AM</p>
+            <p><strong>Midweek:</strong> Wed 7:00 PM</p>
+           
+         <p>
+          <a style="text-decoration: none; color:#8989EE;" href="https://maps.app.goo.gl/XpBc7m8CyQR4v3mGA" target="_blank">
+           Ashaiman Middle-East, behind the Alinco Fuel Station, along the Timber Market Road
+        </a>
+         </p>
+         
+            <p>
+           <a style="text-decoration: none; color: #8989EE;" href="tel:+2338989238000" class="phone-link">
+          +233 923-8000
+           </a>
+           </p>
+           <p> <a style="text-decoration: none; color: #8989EE;"    href="mailto:contact@yourwebsite.com" class="email-link">
+           contact@marcag.com
+          </a>
+        </p>
+        <p>
+          <a style="text-decoration: none; color:#8989EE;" href="https://maps.app.goo.gl/XpBc7m8CyQR4v3mGA" target="_blank">
+    Find us on Google Maps
+</a>
+        </p>
+        
+          </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>&copy; 2026 MARC Assemblies of God Church. All Rights Reserved.</p>
+    </div>
+</footer>
+<script src="ministries-data.js"></script>
+  <script src="ministry.js"></script>
+  <script src="cookies.js"></script>
+</body>
+</html>
