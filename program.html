@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230D1B3E'/><path d='M32 7L52 15L52 34C52 46 43 54 32 58C21 54 12 46 12 34L12 15Z' fill='%23C9A84C'/><path d='M32 12L48 19L48 34C48 44 41 51 32 55C23 51 16 44 16 34L16 19Z' fill='%230D1B3E'/><text x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='22' fill='%23C9A84C'>M</text></svg>"/>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MARC Programs & Events</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="program.css"/>
+</head>
+<body>
+
+  <div id="theme-bar" style="background:#0D1B3E;padding:0.55rem 2rem;display:flex;   align-items:center;justify-content:center; height:50px; gap:1rem;border-bottom:2px solid #C9A84C;position:sticky;top:0;z-index:101;">
+  <span style="font-family:sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#C9A84C;">Theme 2026</span>
+  <span style="color:rgba(164, 244, 255, 0.3);font-size:0.8rem;">✦</span>
+  <span style="font-family:Georgia,serif;font-size:0.92rem;font-weight:700;color:#fff;letter-spacing:1px;">Faith of Our Fathers</span>
+</div>
+
+<!-- Navigation -->
+    <nav class="navbar">
+       <div class="logo">
+  <a href="index.html" style="text-decoration:none;">
+    <svg height="44" viewBox="0 0 230 44" xmlns="http://www.w3.org/2000/svg">
+      <path d="M22 4L36 10L36 24C36 32 30 38 22 42C14 38 8 32 8 24L8 10Z" fill="#C9A84C"/>
+      <path d="M22 8L33 13L33 24C33 30 28 35 22 39C16 35 11 30 11 24L11 13Z" fill="#0D1B3E"/>
+      <text x="22" y="29" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="14" fill="#C9A84C">M</text>
+      <text x="48" y="26" font-family="Georgia,serif" font-weight="700" font-size="22" fill="#C9A84C" letter-spacing="1">MARC Chapel</text>
+      <rect x="48" y="30" width="160" height="1" fill="rgba(201,168,76,0.25)"/>
+      <text x="48" y="40" font-family="Arial,sans-serif" font-size="8" fill="#0D1B3E" letter-spacing="3">ASSEMBLIES OF GOD · GHANA</text>
+    </svg>
+  </a>
+</div>
+        </div>
+        
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+           <li><a href="program.html">Programs</a></li>
+            <li><a href="ministries.html">Ministries</a></li>
+           <li><a href="sermon.html">Sermons</a></li>
+            <li><a href="give.html">Give</a></li>
+           <li><a href="visit.html">Visit</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="burger" id="burger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+
+<!--
+<div id="mobile-menu" style="display:none; background:var(--navy); padding:1rem 2rem 1.5rem; border-top:1px solid rgba(201,168,76,0.15);">
+  <a href="#" style="display:block; color:rgba(255,255,255,0.7); text-decoration:none; padding:0.6rem 0; font-size:0.9rem; border-bottom:1px solid rgba(255,255,255,0.06);">Home</a>
+  <a href="#" style="display:block; color:rgba(255,255,255,0.7); text-decoration:none; padding:0.6rem 0; font-size:0.9rem; border-bottom:1px solid rgba(255,255,255,0.06);">About</a>
+  <a href="#" style="display:block; color:var(--gold); text-decoration:none; padding:0.6rem 0; font-size:0.9rem; border-bottom:1px solid rgba(255,255,255,0.06);">Programs</a>
+  <a href="#" style="display:block; color:rgba(255,255,255,0.7); text-decoration:none; padding:0.6rem 0; font-size:0.9rem; border-bottom:1px solid rgba(255,255,255,0.06);">Sermons</a>
+  <a href="#" style="display:block; color:rgba(255,255,255,0.7); text-decoration:none; padding:0.6rem 0; font-size:0.9rem;">Contact</a>
+</div>
+-->
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">What's coming up</p>
+  <h1>Programs &amp; <em>Events</em></h1>
+  <div class="gold-rule"></div>
+  <p>Join us as we gather, worship, grow, and serve together. Every event is an opportunity to encounter God and community.</p>
+</section>
+
+<!-- NEXT EVENT COUNTDOWN -->
+<div class="next-event-banner">
+  <span class="next-event-badge">Main Event</span>
+  <div class="next-event-info">
+    <h3>Sunday Worship Service</h3>
+    <p>Every Sunday &nbsp;·&nbsp; 8:00 AM &nbsp;·&nbsp; Main Sanctuary</p>
+  </div>
+  <div class="countdown" id="countdown">
+    <div class="cd-block"><div class="cd-num" id="cd-d">--</div><div class="cd-label">Days</div></div>
+    <div class="cd-block"><div class="cd-num" id="cd-h">--</div><div class="cd-label">Hrs</div></div>
+    <div class="cd-block"><div class="cd-num" id="cd-m">--</div><div class="cd-label">Min</div></div>
+    <div class="cd-block"><div class="cd-num" id="cd-s">--</div><div class="cd-label">Sec</div></div>
+  </div>
+</div>
+
+<!-- FILTER -->
+<div class="filter-wrap">
+  <button class="filter-btn active" onclick="filter('all', this)">All Events</button>
+  <button class="filter-btn" onclick="filter('worship', this)">Worship</button>
+  <button class="filter-btn" onclick="filter('prayer', this)">Prayer</button>
+  <button class="filter-btn" onclick="filter('youth', this)">Youth</button>
+  <button class="filter-btn" onclick="filter('outreach', this)">Outreach</button>
+  <button class="filter-btn" onclick="filter('special', this)">Special</button>
+  <button class="filter-btn" onclick="filter('women', this)">Women</button>
+</div>
+
+<!-- EVENTS GRID -->
+<section class="events-section">
+  <h2 class="section-heading">Upcoming Programs</h2>
+  <div class="events-grid" id="events-grid"></div>
+</section>
+
+<!-- RECURRING SERVICES -->
+<section class="recurring-section">
+  <h2 class="section-heading" style="color:var(--text-dark);">Weekly Services</h2>
+  <div class="recurring-grid">
+    <div class="recurring-card">
+      <h4>Sunday Worship</h4>
+      <p>Main Sanctuary · All are welcome</p>
+      <div class="recurring-time">Sun · 9:00 AM &amp; 11:00 AM</div>
+    </div>
+    <div class="recurring-card">
+      <h4>Midweek Service</h4>
+      <p>  In-depth Word study and Bible teaching</p>
+      <div class="recurring-time">Wed · 6:30 PM</div>
+    </div>
+    <div class="recurring-card">
+      <h4>Elisha Hour</h4>
+      <p> Corporate intercession</p>
+      <div class="recurring-time">Fri · 6:00 AM</div>
+    </div>
+    <div class="recurring-card">
+      <h4>Youth Service</h4>
+      <p>Youth Centre · Ages 13–25</p>
+      <div class="recurring-time">Sat · 4:00 PM</div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+<footer class="main-footer">
+  <div class="footer-container">
+
+    <!-- COL 1: BRANDING & SOCIALS -->
+    <div class="footer-brand">
+      <div class="footer-logo">
+        MARC.AG
+        <span>Assemblies of God · Ghana</span>
+      </div>
+      <p class="mission-text">Winning souls and making disciples for Christ. A legacy of faith, worship, and community — planted in Accra, reaching the world.</p>
+      <hr class="footer-hr"/>
+      <p class="socials-label">Follow Us</p>
+      <div class="social-buttons">
+        <a href="https://Facebook.com/profile.php?id=61564796714745" target="_blank" class="social-btn">
+          <span class="s-dot" style="background:#1877F2;"></span> Facebook
+        </a>
+        <a href="https://instagram.com/@marc-ag-chapel" target="_blank" class="social-btn">
+          <span class="s-dot" style="background:#E1306C;"></span> Instagram
+        </a>
+        <a href="https://tiktok.com/@marc.ag.chapel" target="_blank" class="social-btn">
+          <span class="s-dot" style="background:#ffffff;"></span> TikTok
+        </a>
+        <a href="https://youtube.com/@MarcAGChapel" target="_blank" class="social-btn">
+          <span class="s-dot" style="background:#FF0000;"></span> YouTube
+        </a>
+      </div>
+    </div>
+
+    <!-- COL 2: QUICK LINKS -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="program.html">Programs</a></li>
+        <li><a href="ministries.html">Ministries</a></li>
+        <li><a href="sermons.html">Sermons</a></li>
+        <li><a href="give.html">Give / Tithe</a></li>
+        <li><a href="visit.html">Plan a Visit</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        
+      </ul>
+    </div>
+
+    <!-- COL 3: VISIT US -->
+    <div class="footer-visit">
+      <h4>Visit Us</h4>
+      <div class="service-times">
+        <p><strong>Sunday</strong> · 8:00 AM &amp; 10:00 AM</p>
+        <p><strong>Midweek</strong> · Wednesday 7:00 PM</p>
+      </div>
+      <div class="visit-row">
+        <span class="visit-icon"></span>
+        <a href="https://maps.app.goo.gl/XpBc7m8CyQR4v3mGA" target="_blank">
+          Ashaiman Middle-East, behind Alinco Fuel Station, along Timber Market Road
+        </a>
+      </div>
+      <div class="visit-row">
+        <span class="visit-icon"></span>
+        <a href="tel:+233506426634">+233 923-8000</a>
+      </div>
+      <div class="visit-row">
+        <span class="visit-icon"></span>
+        <a href="mailto:contact@marcag.com">contact@marcag.com</a>
+      </div>
+      <div class="visit-row">
+        <span class="visit-icon"></span>
+        <a href="https://maps.app.goo.gl/XpBc7m8CyQR4v3mGA" target="_blank">Find us on Google Maps</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER BOTTOM BAR -->
+  <div class="footer-bottom">
+    <p>© 2026 MARC Assemblies of God Church, Ghana. All Rights Reserved.</p>
+    <div class="footer-bottom-links">
+      <a href="terms.html">Terms &amp; Privacy</a>
+      <a href="#" onclick="resetCookies(); return false;">Cookie Settings</a>
+    </div>
+  </div>
+
+</footer>
+
+<!-- FOOTER CTA
+<section class="footer-cta">
+  <h2>New Here? You're Welcome.</h2>
+  <p>We'd love to have you join us. Plan your first visit today.</p>
+  <a class="btn-gold" href="#">Plan a Visit</a>
+</section>
+<div class="footer-bar">© 2025 MARC.AG · Assemblies of God · All Rights Reserved</div>
+ -->
+<script src="program-data.js"></script>
+<script src="program.js"></script>
+<script src="cookies.js"></script>
+</body>
+</html>

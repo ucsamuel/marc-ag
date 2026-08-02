@@ -1,0 +1,431 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MARC.AG – Ministries</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230D1B3E'/><path d='M32 7L52 15L52 34C52 46 43 54 32 58C21 54 12 46 12 34L12 15Z' fill='%23C9A84C'/><path d='M32 12L48 19L48 34C48 44 41 51 32 55C23 51 16 44 16 34L16 19Z' fill='%230D1B3E'/><text x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='22' fill='%23C9A84C'>M</text></svg>"/>
+  <link rel="stylesheet" href="ministries.css"/>
+</head>
+<body>
+
+  <!-- JOIN BOTTOM SHEET MODAL -->
+  <div class="join-overlay" id="joinOverlay">
+    <div class="join-sheet" id="joinSheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div>
+          <p class="sheet-eyebrow">Join Ministry</p>
+          <h3 id="sheetMinistryName">Men's Ministry</h3>
+        </div>
+        <button class="sheet-close" id="sheetClose">✕</button>
+      </div>
+      <p class="sheet-sub">We'd love to have you. Fill in your details and we'll be in touch.</p>
+      <input type="hidden" id="joinMinistry"/>
+      <div class="sheet-form" id="sheetForm">
+        <div class="sheet-form-group">
+          <label for="joinName">Your Name</label>
+          <input class="sheet-input" id="joinName" type="text" placeholder="e.g. Kofi Mensah"/>
+        </div>
+        <div class="sheet-form-group">
+          <label for="joinPhone">Phone Number</label>
+          <input class="sheet-input" id="joinPhone" type="tel" placeholder="+233 XX XXX XXXX"/>
+        </div>
+        <div class="sheet-form-group">
+          <label for="joinNote">Tell us about yourself <span class="optional">(optional)</span></label>
+          <textarea class="sheet-input" id="joinNote" placeholder="A short intro — who you are, why you want to join..."></textarea>
+        </div>
+        <button class="sheet-submit" id="sheetSubmit">✔ &nbsp; Submit &amp; Join</button>
+      </div>
+      <div class="sheet-success" id="sheetSuccess">
+        <div class="success-icon"></div>
+        <h4>You're in!</h4>
+        <p>Your request has been received. A leader from <strong id="successMinistry"></strong> will reach out to you soon. God bless you!</p>
+        <button class="sheet-close-btn" id="successClose">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="theme-bar" style="background:#0D1B3E;padding:0.55rem 2rem;display:flex;   align-items:center;justify-content:center; height:36px; gap:1rem;border-bottom:2px solid #C9A84C;position:sticky;top:0;z-index:101;">
+  <span style="font-family:sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#C9A84C;">Theme 2026</span>
+  <span style="color:rgba(164, 244, 255, 0.3);font-size:0.8rem;">✦</span>
+  <span style="font-family:Georgia,serif;font-size:0.92rem;font-weight:700;color:#fff;letter-spacing:1px;">Faith of Our Fathers</span>
+</div>
+
+  <!-- Navigation -->
+    <nav class="navbar">
+       <!--
+      <div class="logo">MARC <span>A.G </span>
+        -->
+        <div class="logo">
+  <a href="index.html" style="text-decoration:none;">
+    <svg height="44" viewBox="0 0 230 44" xmlns="http://www.w3.org/2000/svg">
+      <path d="M22 4L36 10L36 24C36 32 30 38 22 42C14 38 8 32 8 24L8 10Z" fill="#C9A84C"/>
+      <path d="M22 8L33 13L33 24C33 30 28 35 22 39C16 35 11 30 11 24L11 13Z" fill="#0D1B3E"/>
+      <text x="22" y="29" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="14" fill="#C9A84C">M</text>
+      <text x="48" y="26" font-family="Georgia,serif" font-weight="700" font-size="22" fill="#C9A84C" letter-spacing="1">MARC Chapel</text>
+      <rect x="48" y="30" width="160" height="1" fill="rgba(201,168,76,0.25)"/>
+      <text x="48" y="40" font-family="Arial,sans-serif" font-size="8" fill="#0D1B3E" letter-spacing="3">ASSEMBLIES OF GOD · GHANA</text>
+    </svg>
+  </a>
+</div>
+        </div>
+        
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+           <li><a href="program.html">Programs</a></li>
+            <li><a href="ministries.html">Ministries</a></li>
+           <li><a href="sermon.html">Sermons</a></li>
+            <li><a href="give.html">Give</a></li>
+           <li><a href="visit.html">Visit</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="burger" id="burger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-eyebrow">Get involved</p>
+    <h1>Our <em>Ministries</em></h1>
+    <div class="gold-rule"></div>
+    <p>Every person has a place here. Our ministries are communities where you grow in faith, build real relationships, and discover your purpose.</p>
+  </section>
+
+  <!-- FILTER BUTTONS -->
+  <div class="filter-section">
+    <div class="filter-row">
+      <button class="filter-btn active" data-filter="all">
+        <span class="fb-dot dot-all"></span> All Ministries <span class="filter-count">4</span>
+      </button>
+      <button class="filter-btn" data-filter="men">
+        <span class="fb-dot dot-men"></span> Men's Ministry
+      </button>
+      <button class="filter-btn" data-filter="women">
+        <span class="fb-dot dot-women"></span> Women's Ministry
+      </button>
+      <button class="filter-btn" data-filter="youth">
+        <span class="fb-dot dot-youth"></span> Youth Ministry
+      </button>
+      <button class="filter-btn" data-filter="children">
+        <span class="fb-dot dot-children"></span> Children's Ministry
+      </button>
+    </div>
+  </div>
+
+  <!-- MINISTRIES -->
+  <div class="ministries-wrap">
+
+    <!-- MEN'S MINISTRY -->
+    <div class="ministry-section" data-ministry="men">
+      <div class="ministry-banner">
+        <!-- Replace with real photo: <img src="images/men-banner.jpg" alt="Men of MARC"/> -->
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=960&q=80" alt="Men of MARC"/>
+        <div class="banner-overlay"></div>
+        <div class="banner-content">
+          <div class="banner-tag tag-men">Men's Ministry</div>
+          <h2>Men of MARC</h2>
+          <div class="banner-tagline">Iron Sharpens Iron</div>
+        </div>
+      </div>
+      <div class="split-wrap">
+        <div class="split">
+          <div class="split-img">
+            <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=600&q=80" alt="Men together"/>
+          </div>
+          <div class="split-text">
+            <div class="split-eyebrow">Who we are</div>
+            <h3>An Assembly of Men Built on the Word</h3>
+            <p>We are committed to raising men of integrity, character, and purpose — men who lead their families, serve their communities, and walk boldly in their God-given calling. Every man has a place at this table.</p>
+          </div>
+        </div>
+        <div class="split reverse">
+          <div class="split-img">
+            <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?w=600&q=80" alt="Men praying"/>
+          </div>
+          <div class="split-text dark">
+            <div class="split-eyebrow">Our vision</div>
+            <h3>Raising Kingdom Men</h3>
+            <p>To build a community of men deeply rooted in Scripture, accountable to one another, and deployed into every sphere of society as ambassadors of the Kingdom of God.</p>
+          </div>
+        </div>
+        <div class="split">
+          <div class="split-img">
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=600&q=80" alt="Men in action"/>
+          </div>
+          <div class="split-text">
+            <div class="split-eyebrow">What we do</div>
+            <h3>Bible Study · Prayer · Mentorship · Retreats</h3>
+            <p>We meet every Saturday at 7:00 AM for prayer, the Word, and brotherhood. We also run mentorship programs, family retreats, and community outreach drives throughout the year.</p>
+          </div>
+        </div>
+      </div>
+      <div class="join-wrap">
+        <button class="join-ministry-btn btn-men" data-ministry="Men's Ministry">Join MARC MEN →</button>
+      </div>
+    </div>
+
+    <div class="ministry-divider" data-divider></div>
+
+    <!-- WOMEN'S MINISTRY -->
+    <div class="ministry-section" data-ministry="women">
+      <div class="ministry-banner">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=960&q=80" alt="Women of MARC"/>
+        <div class="banner-overlay"></div>
+        <div class="banner-content">
+          <div class="banner-tag tag-women">Women's Ministry</div>
+          <h2>Women of MARC</h2>
+          <div class="banner-tagline">Arise &amp; Shine</div>
+        </div>
+      </div>
+      <div class="split-wrap">
+        <div class="split">
+          <div class="split-img">
+            <img src="https://images.unsplash.com/photo-1596496181848-3091d4878b24?w=600&q=80" alt="Women together"/>
+          </div>
+          <div class="split-text">
+            <div class="split-eyebrow">Who we are</div>
+            <h3>A Union of Women Driven by Faith</h3>
+            <p>A safe space where every woman is encouraged, empowered, and equipped. We create an environment where women discover their identity in Christ, build lasting friendships, and step boldly into their calling.</p>
+          </div>
+        </div>
+        <div class="split reverse">
+          <div class="split-img">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80" alt="Women praying"/>
+          </div>
+          <div class="split-text dark">
+            <div class="split-eyebrow">Our vision</div>
+            <h3>Women Who Know Who They Are</h3>
+            <p>Every woman who finds her identity in Christ becomes unstoppable. We are building a generation of women who are grounded in the Word and unafraid to walk in their God-given purpose.</p>
+          </div>
+        </div>
+        <div class="split">
+          <div class="split-img">
+            <img src="https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=600&q=80" alt="Women in action"/>
+          </div>
+          <div class="split-text">
+            <div class="split-eyebrow">What we do</div>
+            <h3>Prayer · Bible Study · Conferences · Mentorship</h3>
+            <p>We meet every Tuesday at 6:00 PM. We also host the annual Women's Conference, prayer circles, one-on-one mentorship, and community welfare drives that bless families across Accra.</p>
+          </div>
+        </div>
+      </div>
+      <div class="join-wrap">
+        <button class="join-ministry-btn btn-women" data-ministry="Women's Ministry">Join MARC WOMEN →</button>
+      </div>
+    </div>
+
+    <div class="ministry-divider" data-divider></div>
+
+    <!-- YOUTH MINISTRY -->
+    <div class="ministry-section" data-ministry="youth">
+      <div class="ministry-banner">
+        <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=960&q=80" alt="MARC Youth"/>
+        <div class="banner-overlay"></div>
+        <div class="banner-content">
+          <div class="banner-tag tag-youth">Youth Ministry</div>
+          <h2>MARC Youth</h2>
+          <div class="banner-tagline">Generation on Fire</div>
+        </div>
+      </div>
+      <div class="split-wrap">
+        <div class="split">
+          <div class="split-img">
+            <img src="https://images.unsplash.com/photo-1526401485004-46910ecc8e51?w=600&q=80" alt="Youth together"/>
+          </div>
+          <div class="split-text">
+            <div class="split-eyebrow">Who we are</div>
+            <h3>Young People With a Purpose</h3>
+            <p>We are passionate about God and hungry for more. MARC Youth is a space where the next generation encounters God authentically, grows in real community, and is released into their God-given purpose. Ages 13–25.</p>
+          </div>
+        </div>
+        <div class="split reverse">
+          <div class="split-img">
+            <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80" alt="Youth worship"/>
+          </div>
+          <div class="split-text dark">
+            <div class="split-eyebrow">Our vision</div>
+            <h3>A Generation That Knows Its God</h3>
+            <p>To raise a generation of young people who are not ashamed of the Gospel — who worship with abandon, serve with excellence, and lead with integrity in every area of life.</p>
+          </div>
+        </div>
+        <div class="split">
+          <div class="split-img">
+            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&q=80" alt="Youth in action"/>
+          </div>
+          <div class="split-text">
+            <div class="split-eyebrow">What we do</div>
+            <h3>Worship Nights · Bible Challenges · Camps · Leadership</h3>
+            <p>We meet every Saturday at 4:00 PM. Throughout the year we host worship nights, youth camps, Bible challenge tournaments, and a leadership school that equips young people for life.</p>
+          </div>
+        </div>
+      </div>
+      <div class="join-wrap">
+        <button class="join-ministry-btn btn-youth" data-ministry="Youth Ministry">Join MARC YOUTH →</button>
+      </div>
+    </div>
+
+    <div class="ministry-divider" data-divider></div>
+
+    <!-- CHILDREN'S MINISTRY -->
+    <div class="ministry-section" data-ministry="children">
+      <div class="ministry-banner">
+        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=960&q=80" alt="MARC Kids"/>
+        <div class="banner-overlay"></div>
+        <div class="banner-content">
+          <div class="banner-tag tag-children">Children's Ministry</div>
+          <h2>MARC Kids</h2>
+          <div class="banner-tagline">Little Lights, Big Faith</div>
+        </div>
+      </div>
+      <div class="split-wrap">
+        <div class="split">
+          <div class="split-img">
+            <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=600&q=80" alt="Children together"/>
+          </div>
+          <div class="split-text">
+            <div class="split-eyebrow">Who we are</div>
+            <h3>Little Lights Of the World</h3>
+            <p>We believe faith begins early. MARC Kids is a fun, safe, and Spirit-filled environment where children aged 3–12 encounter the love of God through worship, Bible stories, creative activities, and prayer.</p>
+          </div>
+        </div>
+        <div class="split reverse">
+          <div class="split-img">
+            <img src="https://images.unsplash.com/photo-1544776193-352d25ca82cd?w=600&q=80" alt="Children learning"/>
+          </div>
+          <div class="split-text dark">
+            <div class="split-eyebrow">Our vision</div>
+            <h3>Raising Kingdom Children</h3>
+            <p>To plant the seeds of faith in every child that walks through our doors — seeds that will grow into a lifetime of love for God, love for people, and purpose-driven living.</p>
+          </div>
+        </div>
+        <div class="split">
+          <div class="split-img">
+            <img src="https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=600&q=80" alt="Children in action"/>
+          </div>
+          <div class="split-text">
+            <div class="split-eyebrow">What we do</div>
+            <h3>Sunday School · Kids Worship · Bible Adventures · Creative Arts</h3>
+            <p>MARC Kids runs every Sunday at 9:00 AM simultaneously with the main service. Our trained team creates a world-class experience for every child — parents can worship freely knowing their kids are in great hands.</p>
+          </div>
+        </div>
+      </div>
+      <div class="join-wrap">
+        <button class="join-ministry-btn btn-children" data-ministry="Children's Ministry">Enrol Your Child →</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SCRIPTURE BANNER -->
+  <div class="quote-banner">
+    <blockquote>"From him the whole body, joined and held together by every supporting ligament, grows and builds itself up in love."</blockquote>
+    <cite>Ephesians 4:16</cite>
+  </div>
+
+  <!-- FOOTER CTA
+  <section class="footer-cta">
+    <h2>Find Your Community</h2>
+    <p>Every ministry is a family. Come and belong.</p>
+    <a class="btn-gold" href="contact.html">Get in Touch</a>
+  </section>
+  <div class="footer-bar">
+    © 2025 MARC.AG · Assemblies of God · All Rights Reserved &nbsp;·&nbsp;
+    <a href="legal.html">Terms &amp; Privacy</a> &nbsp;·&nbsp;
+    <a href="#" onclick="resetCookies(); return false;">Cookie Settings</a>
+  </div> -->
+
+  <footer class="main-footer">
+  <div class="footer-container">
+
+    <!-- COL 1: BRANDING & SOCIALS -->
+    <div class="footer-brand">
+      <div class="footer-logo">
+        MARC.AG
+        <span>Assemblies of God · Ghana</span>
+      </div>
+      <p class="mission-text">Winning souls and making disciples for Christ. A legacy of faith, worship, and community — planted in Accra, reaching the world.</p>
+      <hr class="footer-hr"/>
+      <p class="socials-label">Follow Us</p>
+      <div class="social-buttons">
+        <a href="https://Facebook.com/profile.php?id=61564796714745" target="_blank" class="social-btn">
+          <span class="s-dot" style="background:#1877F2;"></span> Facebook
+        </a>
+        <a href="https://instagram.com/@marc-ag-chapel" target="_blank" class="social-btn">
+          <span class="s-dot" style="background:#E1306C;"></span> Instagram
+        </a>
+        <a href="https://tiktok.com/@marc.ag.chapel" target="_blank" class="social-btn">
+          <span class="s-dot" style="background:#ffffff;"></span> TikTok
+        </a>
+        <a href="https://youtube.com/@MarcAGChapel" target="_blank" class="social-btn">
+          <span class="s-dot" style="background:#FF0000;"></span> YouTube
+        </a>
+      </div>
+    </div>
+
+    <!-- COL 2: QUICK LINKS -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="program.html">Programs</a></li>
+        <li><a href="ministries.html">Ministries</a></li>
+        <li><a href="sermons.html">Sermons</a></li>
+        <li><a href="give.html">Give / Tithe</a></li>
+        <li><a href="visit.html">Plan a Visit</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        
+      </ul>
+    </div>
+
+    <!-- COL 3: VISIT US -->
+    <div class="footer-visit">
+      <h4>Visit Us</h4>
+      <div class="service-times">
+        <p><strong>Sunday</strong> · 8:00 AM &amp; 10:00 AM</p>
+        <p><strong>Midweek</strong> · Wednesday 7:00 PM</p>
+      </div>
+      <div class="visit-row">
+        <span class="visit-icon"></span>
+        <a href="https://maps.app.goo.gl/XpBc7m8CyQR4v3mGA" target="_blank">
+          Ashaiman Middle-East, behind Alinco Fuel Station, along Timber Market Road
+        </a>
+      </div>
+      <div class="visit-row">
+        <span class="visit-icon"></span>
+        <a href="tel:+233506426634">+233 923-8000</a>
+      </div>
+      <div class="visit-row">
+        <span class="visit-icon"></span>
+        <a href="mailto:contact@marcag.com">contact@marcag.com</a>
+      </div>
+      <div class="visit-row">
+        <span class="visit-icon"></span>
+        <a href="https://maps.app.goo.gl/XpBc7m8CyQR4v3mGA" target="_blank">Find us on Google Maps</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER BOTTOM BAR -->
+  <div class="footer-bottom">
+    <p>© 2026 MARC Assemblies of God Church, Ghana. All Rights Reserved.</p>
+    <div class="footer-bottom-links">
+      <a href="terms.html">Terms &amp; Privacy</a>
+      <a href="#" onclick="resetCookies(); return false;">Cookie Settings</a>
+    </div>
+  </div>
+
+</footer>
+  
+
+  <script src="ministries.js"></script>
+  <script src="cookies.js"></script>
+</body>
+</html>

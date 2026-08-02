@@ -1,0 +1,383 @@
+
+
+
+
+
+
+/* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    min-height: 100vh;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: #fff;
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span { color: goldenrod; font-size: 2rem; font-family: sans-serif; }
+
+.hero-content span{color: goldenrod;}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: #333;
+    padding: 0 20px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links li a:hover { color: #5a67d8; }
+
+/* Hero Section */
+ .hero{
+    height: 80vh;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                url('https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=1350&q=80');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+}
+
+.hero-content h1 { font-size: 4rem; margin-bottom: 10px; }
+
+.btn-primary, .btn-secondary {
+    display: inline-block;
+    padding: 12px 30px;
+    margin: 10px;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.btn-primary { background: #5a67d8; color: #fff; }
+.btn-secondary { border: 2px solid #f00f0f; color: #fff; }
+.btn-secondary:hover{background: rgb(243, 46, 46);}
+.btn-primary:hover { background: #434190; }
+
+/* Info Cards */
+.info-cards {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 50px 20px;
+    background: #ffffff;
+}
+
+.card {
+    background: #ffffff;
+    padding: 30px;
+    width: 300px;
+    text-align: center;
+    box-shadow: 0 4px 6px #0d1b3e  ;
+    border-radius: 8px;
+}
+.card h3{color:#0d1b3e;}
+
+/* Responsive Burger Menu */
+.burger { display: none; cursor: pointer; }
+.burger div { width: 25px; height: 3px; background: #333; margin: 5px; }
+
+@media screen and (max-width: 768px) {
+    .nav-links { display: none; }
+    .burger { display: block; }
+    .hero-content h1 { font-size: 2.5rem; }
+    .info-cards { flex-direction: column; align-items: center; }
+}
+
+
+
+
+/* Hero Section */
+ .hero1{
+    height: 30vh;
+    background-color:#ffffff;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #0d1b3e ; 
+}
+.hero1 h1{color: #0d1b3e;}
+
+
+/* Hero Section */
+ .hero2{
+    height: 10vh;
+    background-color: rgb(0, 0, 0) ;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #ffffff; 
+}
+
+
+/* Hero Section */
+ .hero1{
+    height: 30vh;
+    background-color:#ffffff;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #000000; 
+}
+
+/* Hero Section */
+ .hero3{
+    height: 50vh;
+     background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                url('IMG-20260417-WA0011.jpg');;
+    background-size: contain;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff; border-radius: 8px;
+}
+
+
+.sunday-service-hero {
+    height: 20vh; /* As per your requirement */
+    min-height: 200px; /* Ensures it doesn't get too squashed on mobile */
+    background: 
+        linear-gradient(rgba(255, 255, 255, 0.7), rgba(2, 2, 2, 0.7)), 
+        url('Gemini_Generated_Image_a6awdea6awdea6aw.png');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    padding: 20px;
+}
+
+.hero-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.hero-content h3 {
+    font-size: 1.2rem;
+    font-weight: 300;
+    max-width: 800px;
+}
+
+
+
+
+
+/* Container for the 4 boxes */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 columns for PC */
+    gap: 20px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color:white ;
+}
+
+/* Individual Card Styling */
+.service-card {
+    height: 50vh; /* Responsive height */
+    min-height: 300px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex; 
+}
+
+/* Dark overlay to make text readable over the images */
+.overlay {
+    background: rgba(0, 0, 0, 0.5); 
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    padding: 20px;
+    transition: background 0.3s ease;
+}
+
+.overlay:hover {
+    background: rgba(29, 32, 56, 0.7); /* Subtle color shift on hover */
+}
+
+/* Specific Background Images */
+.sunday { background-image: url('https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=1350&q=80'); }
+.midweek { background-image: url('https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=1350&q=80'); }
+.youth { background-image: url('https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=1350&q=80'); }
+.outreach { background-image: url('https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=1350&q=80'); }
+
+/* Typography */
+.overlay h1 {
+    font-size: 1.8rem;
+    margin: 0 0 10px 0;
+    text-transform: uppercase;
+}
+
+.overlay h3 {
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 768px) {
+    .services-grid {
+        grid-template-columns: 1fr; /* Switches to 1 column on small screens */
+    }
+    
+    .service-card {
+        height: 30vh; /* Slightly shorter on mobile to save scroll space */
+    }
+}
+
+
+
+/* Hero Section */
+ .hero4{
+    height: 10vh;
+    background-color:#ebe3e3;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #0e0d0d;
+}
+
+
+.main-footer {
+    background-color: #1d2038;
+    color: #ffffff;
+    padding: 60px 20px 20px;
+    font-family: sans-serif;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 columns on PC */
+    gap: 40px;
+}
+
+.footer-col h4 {
+    color: #fff;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+/* Underline effect for headers */
+.footer-col h4::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 2px;
+    background: #fff;
+    margin-top: 8px;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 12px;
+}
+
+.footer-col ul li a {
+    color: #cbd5e0; /* Subtle grey-white */
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: #ffffff;
+}
+
+.mission-text {
+    line-height: 1.6;
+    color: #cbd5e0;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.9rem;
+    color: #a0aec0;
+}
+
+.footer-col p {margin-top: 15px;}
+
+.social-links{ margin-top: 30px;}
+.social-links a{text-decoration: none; color: rgb(137, 137, 238);}
+.social-links a:hover{color: white; transition: 0.5s;}
+.social-links p{margin-top: 20px;}
+
+
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .footer-container {
+        grid-template-columns: 1fr; /* Stacks to 1 column on phone */
+        text-align: center;
+    }
+
+    .footer-col h4::after {
+        margin: 8px auto; /* Centers the underline on mobile */
+    }
+}
